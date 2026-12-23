@@ -1,0 +1,30 @@
+:host(.bj-skeleton) {
+    animation: bj-skeleton-pulse 1.6s ease-in-out infinite;
+    background-color: var(
+        --bj-skeleton-color,
+        color-mix(in srgb, var(--bj-color-body-main) 16%, transparent)
+    );
+    border-radius: var(--bj-skeleton-radius, var(--bj-radius-xs));
+    display: block;
+    flex-shrink: 0;
+    max-inline-size: 100%;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+
+    // Forced colors drop the background, so the shape needs a border.
+    @media (forced-colors: active) {
+        border: 1px solid GrayText;
+    }
+}
+
+:host(.bj-skeleton--circle) {
+    border-radius: 50%;
+}
+
+@keyframes bj-skeleton-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}

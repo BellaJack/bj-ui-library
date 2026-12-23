@@ -1,0 +1,94 @@
+<bj-doc-page [title]="'Skeleton'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A skeleton keeps the place of content that is loading, so the page does not move when the content arrives.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-skeleton height="3.5rem"></bj-skeleton>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Shape: a soft tint of the text color that slowly pulses.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>While a list, a card or a page loads its data.</li>
+                    <li>When you know the shape of the content that arrives.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For an action started by a button: use <code>isLoading</code> on <code>bj-button</code>.</li>
+                    <li>For content that is not there: use an empty state.</li>
+                    <li>For an error: use <code>bj-message</code>.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Give the skeleton the size of the content it replaces.</li>
+                <li>A few shapes are enough: you do not need one for every element.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>The skeleton is hidden from assistive technology, so it needs a text that tells what is loading.</li>
+                <li>Put that text in an element with <code>role="status"</code> that stays in the page, and change the text when the loading starts and ends.</li>
+                <li>An <code>aria-label</code> on a plain <code>div</code> is not a replacement: many screen readers ignore it.</li>
+                <li>The pulse stops when the person asks for reduced motion.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Loading list'" [titleLevel]="3">
+                <p>A text for screen readers goes with the shapes.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="listCode">
+                <p role="status" class="u-v-hidden">Loading containers</p>
+                <div class="bj-grid bj-gap-small">
+                  <bj-skeleton height="3.5rem"></bj-skeleton>
+                  <bj-skeleton height="3.5rem"></bj-skeleton>
+                  <bj-skeleton height="3.5rem"></bj-skeleton>
+                </div>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Shapes'" [titleLevel]="3">
+                <p>Combine a circle and some lines for a person or a card.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="shapesCode">
+                <div class="bj-flex bj-gap-small">
+                  <bj-skeleton shape="circle" height="3rem"></bj-skeleton>
+                  <div class="bj-grid bj-gap-small" style="flex: 1">
+                    <bj-skeleton width="min(14rem, 100%)"></bj-skeleton>
+                    <bj-skeleton width="min(8rem, 100%)"></bj-skeleton>
+                  </div>
+                </div>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
