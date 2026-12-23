@@ -5,8 +5,9 @@
 // A button is the composition of three classes: `.bj-btn`, a variant and a severity.
 //   <button class="bj-btn bj-btn-outline bj-btn-danger">
 // The severity picks the colors, the variant decides where they are applied.
+// `on-main` is the text over the color of the severity, `on-page` is that color used as a text.
 
-$button-severities: ('primary', 'contrast', 'danger', 'warning');
+$button-severities: ('primary', 'contrast', 'danger', 'warning', 'success');
 
 $button-sizes: (
     'small': 'sm',
@@ -25,6 +26,7 @@ $breakpoints-map: (
 .bj-btn {
     --bj-color-button-main: var(--bj-color-button-primary);
     --bj-color-button-on-main: var(--bj-color-button-on-primary);
+    --bj-color-button-on-page: var(--bj-color-button-main);
 
     @include tools.bj-button-base;
 }
@@ -34,6 +36,7 @@ $breakpoints-map: (
     .bj-btn-#{$severity} {
         --bj-color-button-main: var(--bj-color-button-#{$severity});
         --bj-color-button-on-main: var(--bj-color-button-on-#{$severity});
+        --bj-color-button-on-page: var(--bj-color-button-#{$severity}-on-page, var(--bj-color-button-#{$severity}));
     }
 }
 
@@ -43,23 +46,23 @@ $breakpoints-map: (
     --bj-color-button-text: var(--bj-color-button-on-main);
     --bj-color-button-border: var(--bj-color-button-main);
     --bj-color-button-bg-focused: transparent;
-    --bj-color-button-text-focused: var(--bj-color-button-main);
+    --bj-color-button-text-focused: var(--bj-color-button-on-page);
 }
 
 .bj-btn-outline {
     --bj-color-button-bg: transparent;
-    --bj-color-button-text: var(--bj-color-button-main);
-    --bj-color-button-border: var(--bj-color-button-main);
+    --bj-color-button-text: var(--bj-color-button-on-page);
+    --bj-color-button-border: var(--bj-color-button-on-page);
     --bj-color-button-bg-focused: var(--bj-color-button-main);
     --bj-color-button-text-focused: var(--bj-color-button-on-main);
 }
 
 .bj-btn-text {
     --bj-color-button-bg: transparent;
-    --bj-color-button-text: var(--bj-color-button-main);
+    --bj-color-button-text: var(--bj-color-button-on-page);
     --bj-color-button-border: transparent;
     --bj-color-button-bg-focused: color-mix(in srgb, var(--bj-color-button-main) 8%, transparent);
-    --bj-color-button-text-focused: var(--bj-color-button-main);
+    --bj-color-button-text-focused: var(--bj-color-button-on-page);
 }
 
 // Icon only. It is as tall as a text button because both take their height

@@ -10,6 +10,9 @@
     --bj-color-button-on-secondary: var(--bj-color-gray-950);
     --bj-color-button-danger: color-mix(in oklch, var(--bj-color-error) 70%, var(--bj-color-white));
     --bj-color-button-on-danger: var(--bj-color-gray-950);
+    --bj-color-button-warning-on-page: var(--bj-color-button-warning);
+    --bj-color-button-success: color-mix(in srgb, var(--bj-color-success) 60%, var(--bj-color-white));
+    --bj-color-button-on-success: var(--bj-color-gray-950);
 
     --bj-color-input-background: var(--bj-color-gray-900);
     --bj-color-input-border: var(--bj-color-gray-400);
