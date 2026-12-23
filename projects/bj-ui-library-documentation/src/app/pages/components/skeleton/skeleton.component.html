@@ -20,7 +20,7 @@
         <hr />
 
         <h2 class="bj-ty-heading-2">Usage</h2>
-        <div class="bj-grid bj-grid--lg-2">
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
             <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
                 <ul>
                     <li>While a list, a card or a page loads its data.</li>
@@ -36,14 +36,14 @@
             </bj-doc-card>
         </div>
 
-        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
             <ul>
                 <li>Give the skeleton the size of the content it replaces.</li>
                 <li>A few shapes are enough: you do not need one for every element.</li>
             </ul>
         </bj-doc-card>
 
-        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
                 <li>The skeleton is hidden from assistive technology, so it needs a text that tells what is loading.</li>
                 <li>Put that text in an element with <code>role="status"</code> that stays in the page, and change the text when the loading starts and ends.</li>
