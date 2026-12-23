@@ -1,7 +1,9 @@
 :root[class*='bj-app-dark'] {
     --bj-surface-ground: var(--bj-color-gray-950);
     --bj-color-body-main: var(--bj-color-white);
+    --bj-surface-card: var(--bj-color-gray-900);
     --bj-surface-overlay: var(--bj-color-gray-900);
+    --bj-surface-border: var(--bj-color-gray-700);
     --bj-color-a11y-outline: var(--bj-color-white);
 
     --bj-color-button-primary: var(--bj-color-primary-main-on-dark);
@@ -19,5 +21,4 @@
     --bj-color-input-placeholder-color: var(--bj-color-gray-400);
     --bj-color-input-focused-background: var(--bj-color-gray-800);
     --bj-color-input-disabled-background: var(--bj-color-gray-800);
-
 }

@@ -2,6 +2,29 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
 
+## Styles
+
+The components need the global styles of the design system (`bj-ux-kit`: design tokens, reset, utility
+classes). Import them once in the global stylesheet of the app:
+
+```scss
+@use '@twentyninelab/bj-ui-library/styles';
+```
+
+The tokens and the mixins are also available on their own, without any CSS output:
+
+```scss
+@use '@twentyninelab/bj-ui-library/styles/settings';
+@use '@twentyninelab/bj-ui-library/styles/tools';
+
+@include tools.respond-above(settings.$screen-lg) {
+  // ...
+}
+```
+
+The package does not include fonts: the app loads Lexend for the text and Font Awesome 6 Free for the
+icons. The dark theme is active when the `html` element has the class `bj-app-dark`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
