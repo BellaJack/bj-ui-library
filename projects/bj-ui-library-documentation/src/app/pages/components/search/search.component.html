@@ -1,0 +1,94 @@
+<bj-doc-page [title]="'Search'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A search field with an icon and a button that clears the text.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-search>
+                  <input bjInput type="search" aria-label="Search items" placeholder="Name or tag" />
+                </bj-search>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Icon: decorative.</li>
+                <li>Control: a native <code>input</code> with <code>bjInput</code>, that you project.</li>
+                <li>Button: clears the text. It is there only when there is something to clear.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>To search in the whole product or in one section.</li>
+                    <li>To filter a long list while typing.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>To choose from a few known values: use a select.</li>
+                    <li>For text that is not a search: use <code>bjInput</code> alone.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Name what people can search: "Search items", not only "Search".</li>
+                <li>Use the placeholder for an example, never as the only name of the field.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>Give the control a name with <code>aria-label</code>, or put it in a <code>bj-form-field</code> with a visible label.</li>
+                <li>The clear button moves the focus back to the control.</li>
+                <li>Put the field in a <code>form</code> with <code>role="search"</code>, so people can jump to it.</li>
+                <li>When the results change while typing, tell how many there are in an element with <code>role="status"</code>.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Visible label'" [titleLevel]="3">
+                <p>Use a form field when there is room for a label.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="labelCode">
+                <form role="search">
+                  <bj-form-field label="Search in this workspace">
+                    <bj-search>
+                      <input bjInput type="search" name="q" autocomplete="off" />
+                    </bj-search>
+                  </bj-form-field>
+                </form>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'With a value'" [titleLevel]="3">
+                <p>The clear button shows up when there is some text.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="valueCode">
+                <bj-search>
+                  <input bjInput type="search" aria-label="Search books" value="Harry Potter" />
+                </bj-search>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

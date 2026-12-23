@@ -1,0 +1,6 @@
+<bj-icon class="bj-search__icon" icon="fas fa-magnifying-glass"></bj-icon>
+<ng-content></ng-content>
+<button type="button" class="bj-search__clear" (click)="clear()">
+    <bj-icon icon="fas fa-xmark"></bj-icon>
+    <span class="u-v-hidden">{{ clearLabel() }}</span>
+</button>
