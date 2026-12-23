@@ -1,0 +1,28 @@
+:host(.bj-list__link) {
+    color: inherit;
+    font-weight: var(--bj-font-weight-bold);
+    justify-self: start;
+    text-decoration: none;
+}
+
+:host(.bj-list__link)::after {
+    border-radius: var(--bj-radius-default);
+    content: '';
+    inset: 0;
+    position: absolute;
+}
+
+:host(.bj-list__link:hover) {
+    text-decoration: underline;
+}
+
+// The focus is around the whole element, as the area that can be pressed
+:host(.bj-list__link:focus-visible) {
+    box-shadow: none;
+    outline: none;
+}
+
+:host(.bj-list__link:focus-visible)::after {
+    outline: 3px solid var(--bj-color-a11y-outline);
+    outline-offset: -3px;
+}

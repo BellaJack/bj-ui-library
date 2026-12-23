@@ -1,0 +1,53 @@
+:host(.bj-list__item) {
+    align-items: center;
+    color: var(--bj-color-body-main);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-gap) var(--bj-gap-medium);
+    // The link of the element covers it all
+    position: relative;
+}
+
+:host(.bj-list__item--divided) {
+    padding-block: var(--bj-list-item-padding, var(--u-spacing-y-xs));
+}
+
+:host(.bj-list__item--divided:not(:first-child)) {
+    border-block-start: 1px solid var(--bj-surface-border);
+}
+
+:host(.bj-list__item--cards) {
+    background-color: var(--bj-surface-card);
+    border: 1px solid var(--bj-surface-border);
+    border-radius: var(--bj-radius-default);
+    padding: var(--bj-list-item-padding, var(--u-spacing-y-xs));
+}
+
+.bj-list__start {
+    flex: none;
+}
+
+.bj-list__text {
+    display: grid;
+    flex: 1 1 0;
+    gap: calc(var(--bj-gap) / 2);
+    // Under this width the end part goes on its own row
+    min-inline-size: min(100%, 7rem);
+    overflow-wrap: anywhere;
+}
+
+.bj-list__end {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-gap);
+    margin-inline-start: auto;
+    // Above the link, so its buttons can be pressed
+    position: relative;
+    z-index: 1;
+}
+
+.bj-list__start:empty,
+.bj-list__end:empty {
+    display: none;
+}

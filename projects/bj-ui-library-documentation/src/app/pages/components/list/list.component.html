@@ -1,0 +1,132 @@
+<bj-doc-page [title]="'List'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>Elements with the same structure, in rows or cards.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <ul bjList>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-box"></bj-icon>
+                    <a bjListItemLink routerLink="/components/icon">Toolbox</a>
+                    <span class="bj-ty-small">Garage, metal shelf</span>
+                  </li>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-box"></bj-icon>
+                    <a bjListItemLink routerLink="/components/badge">Winter clothes</a>
+                    <span class="bj-ty-small">Bedroom, wardrobe</span>
+                  </li>
+                </ul>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>List: a native <code>ul</code> or <code>ol</code> with <code>bjList</code>.</li>
+                <li>Element: a <code>li</code> with <code>bjListItem</code>.</li>
+                <li>Start: an icon, an avatar or an image, with <code>bjListItemStart</code>. Optional.</li>
+                <li>Text: the name and the details.</li>
+                <li>Link: <code>bjListItemLink</code> makes the whole element open a page. Optional.</li>
+                <li>End: a badge or some buttons, with <code>bjListItemEnd</code>. Optional.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>To show people, objects or results with a name and a few details.</li>
+                    <li>As <code>cards</code>, when the elements are few and people choose one of them.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>To compare many values: use a table.</li>
+                    <li>For a list inside a text: use a plain <code>ul</code>.</li>
+                    <li>For the links of a menu.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Start with the name, then put the details in small text.</li>
+                <li>Keep the same parts in every element.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>It stays a native list, so screen readers tell how many elements there are.</li>
+                <li>Use at most one <code>bjListItemLink</code> in each element. Its name is only its own text.</li>
+                <li>Other links and buttons go in the end part, or the main link covers them.</li>
+                <li>Repeated buttons need the name of the element, for example <code>ariaLabel="Restore Old lamp"</code>.</li>
+                <li>Decorative images in the start part need an empty <code>alt</code>.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Actions'" [titleLevel]="3">
+                <p>Buttons go in the end part. On narrow screens they move under the text.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="actionsCode">
+                <ul bjList>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-book"></bj-icon>
+                    <strong>Old lamp</strong>
+                    <span class="bj-ty-small">Deleted yesterday</span>
+                    <bj-button bjListItemEnd variant="outline" ariaLabel="Restore Old lamp">Restore</bj-button>
+                  </li>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-book"></bj-icon>
+                    <strong>Blue suitcase</strong>
+                    <span class="bj-ty-small">Deleted 3 days ago</span>
+                    <bj-button bjListItemEnd variant="outline" ariaLabel="Restore Blue suitcase">Restore</bj-button>
+                  </li>
+                </ul>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Cards'" [titleLevel]="3">
+                <p>The whole card opens the page, and the button still works on its own. Set <code>--bj-list-card-width</code> to change the minimum width.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="cardsCode">
+                <ul bjList variant="cards">
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-warehouse"></bj-icon>
+                    <a bjListItemLink routerLink="/components/icon">Garage</a>
+                    <span class="bj-ty-small">24 items</span>
+                    <bj-button bjListItemEnd variant="outline" ariaLabel="Edit Garage">Edit</bj-button>
+                  </li>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-couch"></bj-icon>
+                    <a bjListItemLink routerLink="/components/badge">Living room</a>
+                    <span class="bj-ty-small">8 items</span>
+                    <bj-button bjListItemEnd variant="outline" ariaLabel="Edit Living room">Edit</bj-button>
+                  </li>
+                  <li bjListItem>
+                    <bj-icon bjListItemStart icon="fas fa-bed"></bj-icon>
+                    <a bjListItemLink routerLink="/components/button">Bedroom</a>
+                    <span class="bj-ty-small">15 items</span>
+                    <bj-button bjListItemEnd variant="outline" ariaLabel="Edit Bedroom">Edit</bj-button>
+                  </li>
+                </ul>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
