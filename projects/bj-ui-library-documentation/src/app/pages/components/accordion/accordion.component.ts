@@ -78,6 +78,13 @@ export class AccordionComponent {
       description: 'Classes of the element around the content.',
     },
     {
+      property: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6 | null',
+      default: 'null',
+      required: false,
+      description: 'Exposes the button as a heading of this level.',
+    },
+    {
       property: 'statusChanges',
       type: 'output: boolean',
       default: '-',
@@ -92,12 +99,12 @@ export class AccordionComponent {
     <p>Orders ship within two working days.</p>
   </ng-container>
 </bj-accordion>`,
-    `<!-- The open and close behavior needs your own script -->
+    `<!-- These styles live in the Angular component. The open and close behavior needs your own script -->
 <div class="bj-accordion">
   <button
     type="button"
     id="accordion-btn-shipping"
-    class="bj-flex bj-gap-small"
+    class="bj-accordion__button bj-flex bj-gap-small"
     aria-expanded="false"
     aria-controls="accordion-content-shipping">
     <i aria-hidden="true" class="bj-ty-icon-lg fas fa-angle-right"></i>
@@ -110,7 +117,9 @@ export class AccordionComponent {
     aria-labelledby="accordion-btn-shipping"
     aria-hidden="true"
     inert>
-    <div class="u-pt-sm"><p>Orders ship within two working days.</p></div>
+    <div class="bj-accordion__content-inner">
+      <div class="u-pt-sm"><p>Orders ship within two working days.</p></div>
+    </div>
   </div>
 </div>`,
   );
@@ -147,8 +156,10 @@ export class AccordionComponent {
     `<button type="button" aria-expanded="true" aria-controls="accordion-content-details">
   Details
 </button>
-<div id="accordion-content-details" class="bj-accordion__content" role="region" aria-hidden="false">
-  <p>This content is visible from the start.</p>
+<div id="accordion-content-details" class="bj-accordion__content bj-accordion__content--open" role="region" aria-hidden="false">
+  <div class="bj-accordion__content-inner">
+    <p>This content is visible from the start.</p>
+  </div>
 </div>`,
   );
 
@@ -168,6 +179,19 @@ export class AccordionComponent {
 <button type="button" aria-expanded="false" aria-controls="accordion-content-controlled">
   Controlled accordion
 </button>`,
+  );
+
+  readonly headingCode = codeExample(
+    `<bj-accordion id="returns" buttonLabel="Returns" [headingLevel]="4">
+  <ng-container accordionContent>
+    <p>You can return an order within 30 days.</p>
+  </ng-container>
+</bj-accordion>`,
+    `<h4>
+  <button type="button" aria-expanded="false" aria-controls="accordion-content-returns">
+    Returns
+  </button>
+</h4>`,
   );
 
   readonly disabledCode = codeExample(

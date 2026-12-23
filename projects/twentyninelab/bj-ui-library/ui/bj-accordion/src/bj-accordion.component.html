@@ -1,42 +1,39 @@
-<div 
-    class="bj-accordion"
-    [ngClass]="classes()">
-    <button 
-        type="button"
-        [id]="`accordion-btn-${id()}`"
-        [attr.aria-expanded]="open() ? 'true' : 'false'"
-        [attr.aria-controls]="`accordion-content-${id()}`"
-        (click)="toggleAccordion()"
-        [disabled]="disabled()"
-        [class]="buttonClasses()">
-        <ng-content select="[accordionButton]">
-            <i 
-                aria-hidden="true" 
-                class="bj-ty-icon-lg fas"
-                [ngClass]="{
-                    'fa-angle-right': !open(),
-                    'fa-angle-down': open()
-                }">
-            </i>
-            <span class="bj-accordion__label">
-                {{ buttonLabel() }}
-            </span>
-        </ng-content>
-    </button>
-    <div 
-        #accordionContent
-        [attr.aria-labelledby]="`accordion-btn-${id()}`"
-        [id]="`accordion-content-${id()}`"
-        class="bj-accordion__content"
-        [attr.aria-hidden]="!open() ? 'true' : 'false'"
-        [attr.inert]="open() ? null : ''"
-        [style]="`max-height: ${contentHeight()}px`"
-        role="region">
-        <div [ngClass]="contentClasses()">
-            <ng-content select="[accordionContent]">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae, iste error! Quod id, dicta dolorem aliquam tenetur eaque numquam soluta dignissimos quae quisquam fugiat doloremque, eius cumque dolorum corrupti vel?
+<div class="bj-accordion" [class]="classes()">
+    <div [attr.role]="headingLevel() ? 'heading' : null" [attr.aria-level]="headingLevel()">
+        <button
+            type="button"
+            class="bj-accordion__button"
+            [class]="buttonClasses()"
+            [id]="`accordion-btn-${id()}`"
+            [attr.aria-expanded]="open() ? 'true' : 'false'"
+            [attr.aria-controls]="`accordion-content-${id()}`"
+            [disabled]="disabled()"
+            (click)="toggleAccordion()">
+            <ng-content select="[accordionButton]">
+                <i
+                    aria-hidden="true"
+                    class="bj-ty-icon-lg fas"
+                    [class.fa-angle-right]="!open()"
+                    [class.fa-angle-down]="open()">
+                </i>
+                <span class="bj-accordion__label">
+                    {{ buttonLabel() }}
+                </span>
             </ng-content>
+        </button>
+    </div>
+    <div
+        role="region"
+        class="bj-accordion__content"
+        [class.bj-accordion__content--open]="open()"
+        [id]="`accordion-content-${id()}`"
+        [attr.aria-labelledby]="`accordion-btn-${id()}`"
+        [attr.aria-hidden]="open() ? 'false' : 'true'"
+        [attr.inert]="open() ? null : ''">
+        <div class="bj-accordion__content-inner">
+            <div [class]="contentClasses()">
+                <ng-content select="[accordionContent]"></ng-content>
+            </div>
         </div>
-        
     </div>
 </div>
