@@ -1,0 +1,46 @@
+// Every color is a mix of the severity with a color of the theme, so the text keeps its
+// contrast in the light and in the dark theme.
+:host(.bj-message) {
+    --bj-message-main: var(--bj-message-color, var(--bj-color-primary-500));
+
+    align-items: flex-start;
+    background-color: color-mix(in srgb, var(--bj-message-main) 12%, var(--bj-surface-overlay));
+    border: 1px solid color-mix(in srgb, var(--bj-message-main) 40%, var(--bj-surface-overlay));
+    border-inline-start: 4px solid var(--bj-message-main);
+    border-radius: var(--bj-radius-xs);
+    color: var(--bj-color-body-main);
+    display: flex;
+    gap: var(--bj-message-gap, var(--u-spacing-x-xxs));
+    line-height: 1.5;
+    padding: var(--u-spacing-y-xxs) var(--u-spacing-x-xs);
+}
+
+:host(.bj-message--success) {
+    --bj-message-main: var(--bj-message-color, var(--bj-color-success));
+}
+
+:host(.bj-message--warning) {
+    --bj-message-main: var(--bj-message-color, var(--bj-color-warning));
+}
+
+:host(.bj-message--error) {
+    --bj-message-main: var(--bj-message-color, var(--bj-color-error));
+}
+
+.bj-message__icon {
+    align-items: center;
+    block-size: 1lh;
+    color: color-mix(in srgb, var(--bj-message-main) 50%, var(--bj-color-body-main));
+    flex-shrink: 0;
+}
+
+.bj-message__content {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.bj-message__heading {
+    display: block;
+    font-weight: var(--bj-font-weight-bold);
+}

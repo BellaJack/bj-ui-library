@@ -1,0 +1,104 @@
+<bj-doc-page [title]="'Message'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A message tells people about a result, a problem or a condition, in the place of the page it refers to.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-message>Your trial ends in three days.</bj-message>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Container: a tinted background with a border in the color of the severity.</li>
+                <li>Icon: follows the severity, unless you replace it.</li>
+                <li>Heading (optional): a short summary in bold.</li>
+                <li>Content: the projected text, links and buttons.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>To show why a form could not be sent.</li>
+                    <li>To confirm a result that stays on the page.</li>
+                    <li>To warn about a consequence before an action.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For the error of a single field: use the error of the form field.</li>
+                    <li>For a short confirmation that goes away: use a toast.</li>
+                    <li>For a status inside a list: use <code>bj-badge</code>.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+            <ul>
+                <li>Say what happened and what to do next.</li>
+                <li>Keep it to one or two sentences.</li>
+                <li>Use <code>error</code> only when something failed.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+            <ul>
+                <li>Add <code>role="alert"</code> to an error that appears after an action, and <code>role="status"</code> to a confirmation: they are announced.</li>
+                <li>Leave the role out when the message is already there when the page loads.</li>
+                <li>Never rely on color alone: the text must tell the severity, or set <code>iconLabel</code>.</li>
+                <li>The colors adapt to the light and to the dark theme.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Severities'" [titleLevel]="3">
+                <p>Each severity has its own color and icon.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="severitiesCode">
+                <div class="bj-grid bj-gap-medium">
+                    <bj-message severity="info">The label prints on A4 paper.</bj-message>
+                    <bj-message severity="success">Your password has been changed.</bj-message>
+                    <bj-message severity="warning">This link expires in one hour.</bj-message>
+                    <bj-message severity="error">The email or the password is wrong.</bj-message>
+                </div>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Heading'" [titleLevel]="3">
+                <p>Use <code>heading</code> when the content needs a summary.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="headingCode">
+                <bj-message severity="warning" heading="The deletion is final">
+                  You will lose every item in this workspace.
+                </bj-message>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Announced message'" [titleLevel]="3">
+                <p>Add the role when the message appears after an action.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="announcedCode">
+                <bj-message severity="error" role="alert">The email or the password is wrong.</bj-message>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

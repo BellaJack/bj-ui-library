@@ -6,6 +6,7 @@ import { BadgeComponent } from './pages/components/badge/badge.component';
 import { ButtonComponent } from './pages/components/button/button.component';
 import { IconComponent } from './pages/components/icon/icon.component';
 import { IconRoundComponent } from './pages/components/icon-round/icon-round.component';
+import { MessageComponent } from './pages/components/message/message.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -15,4 +16,5 @@ export const routes: Routes = [
   { path: 'components/button', component: ButtonComponent },
   { path: 'components/icon', component: IconComponent },
   { path: 'components/icon-round', component: IconRoundComponent },
+  { path: 'components/message', component: MessageComponent },
 ];
