@@ -1,45 +1,29 @@
-import { Component, OnInit, input, inject } from "@angular/core";
-import { UiIconSize } from "@twentyninelab/bj-ui-library/models/ui";
-import { UICommonService } from "@twentyninelab/bj-ui-library/services/ui";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { UiIconSize } from '@twentyninelab/bj-ui-library/models/ui';
+import { UICommonService } from '@twentyninelab/bj-ui-library/services/ui';
 
 @Component({
-    selector: 'bj-icon',
-    imports: [],
-    templateUrl: './bj-icon.component.html',
-    styleUrls: ['./bj-icon.component.scss'],
+  selector: 'bj-icon',
+  templateUrl: './bj-icon.component.html',
+  styleUrls: ['./bj-icon.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+export class BjIconComponent {
+  private readonly uiCommonService = inject(UICommonService);
 
-export class BjIconComponent implements OnInit {
-    private uiCommonService = inject(UICommonService);
+  readonly icon = input.required<string>();
+  readonly classes = input<string>('');
+  readonly size = input<UiIconSize>('default');
+  /** Text alternative for an icon that carries meaning. Without it the icon is decorative. */
+  readonly ariaLabel = input<string>('');
 
-    icon = input.required<string>();
-    classes = input<string>('');
-    size = input<UiIconSize>('default');
+  protected readonly iconClasses = computed(() =>
+    [this.icon(), this.classes(), this.sizeClass()].filter(Boolean).join(' '),
+  );
 
-    ngOnInit(): void {}
+  private readonly sizeClass = computed(() => {
+    const size = this.uiCommonService.getSizeAbbreviation(this.size());
 
-    getIconClass(additionalClasses: string = ''): string {
-        const classArray = [
-        additionalClasses,
-        this.getIcon(),
-        this.getStyleClass(),
-        this.getSizeClass()
-        ].filter(Boolean);
-
-        return classArray.join(' ').trim();
-    }
-
-    private getIcon(): string {
-        return this.icon() || '';
-    }
-
-    private getStyleClass(): string {
-        return this.classes() || '';
-    }
-
-    private getSizeClass(): string {
-        if (this.size() === 'default') return 'bj-ty-icon';
-
-        return `bj-ty-icon-${this.uiCommonService.getSizeAbbreviation(this.size())}`;
-    }
+    return size ? `bj-ty-icon-${size}` : 'bj-ty-icon';
+  });
 }

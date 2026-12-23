@@ -44,6 +44,13 @@ export class IconComponent {
       required: false,
       description: 'Extra classes for the icon, for example a color.',
     },
+    {
+      property: 'ariaLabel',
+      type: 'string',
+      default: `''`,
+      required: false,
+      description: 'Text alternative for an icon that carries meaning. Without it the icon is hidden from assistive technology.',
+    },
   ];
 
   readonly overviewCode = codeExample(
@@ -72,13 +79,7 @@ export class IconComponent {
   );
 
   readonly meaningCode = codeExample(
-    `<span>
-  <bj-icon icon="fas fa-lock"></bj-icon>
-  <span class="u-v-hidden">Private document</span>
-</span>`,
-    `<span>
-  <i aria-hidden="true" class="fas fa-lock bj-ty-icon"></i>
-  <span class="u-v-hidden">Private document</span>
-</span>`,
+    `<bj-icon icon="fas fa-lock" ariaLabel="Private document"></bj-icon>`,
+    `<i role="img" aria-label="Private document" class="fas fa-lock bj-ty-icon"></i>`,
   );
 }
