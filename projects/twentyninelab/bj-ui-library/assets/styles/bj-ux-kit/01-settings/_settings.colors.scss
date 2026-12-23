@@ -14,33 +14,34 @@ $color-white: oklch(99.267% 0.00418 300.65);
 $color-black: oklch(21.779% 0.00002 271.152);
 
 // -----------------------------------------------------------------------------
-// Primary Color Scale (Purple)
+// Primary Color Scale (Blue Ribbon)
 // -----------------------------------------------------------------------------
-$bj-color-primary: oklch(30.97% 0.18059 264.715);
-$bj-color-primary-950: oklch(24.748% 0.14193 265.305);
-$bj-color-primary-900: $bj-color-primary;
-$bj-color-primary-800: oklch(42.438% 0.27044 264.227);
-$bj-color-primary-700: oklch(46.695% 0.30317 264.222);
-$bj-color-primary-600: oklch(47.096% 0.30046 264.227);
-$bj-color-primary-500: oklch(52.383% 0.26528 264.947);
-$bj-color-primary-400: oklch(61.848% 0.20533 264.22);
-$bj-color-primary-300: oklch(74.115% 0.13367 260.356);
-$bj-color-primary-200: oklch(84.104% 0.07947 257.94);
-$bj-color-primary-100: oklch(91.249% 0.04288 255.967);
-$bj-color-primary-50: oklch(95.134% 0.02352 256.177);
 
-$bj-color-secondary: oklch(64.343% 0.11058 191.701);
-$bj-color-secondary-950: oklch(29.117% 0.04958 196.921);
-$bj-color-secondary-900: oklch(40.547% 0.06494 193.46);
-$bj-color-secondary-800: oklch(46.313% 0.07674 194.869);
-$bj-color-secondary-700: oklch(54.579% 0.09278 192.895);
-$bj-color-secondary-600: $bj-color-secondary;
-$bj-color-secondary-500: oklch(75.391% 0.13031 189.112);
-$bj-color-secondary-400: oklch(83.479% 0.14206 187.494);
-$bj-color-secondary-300: oklch(89.238% 0.1388 185.363);
-$bj-color-secondary-200: oklch(92.937% 0.10543 185.221);
-$bj-color-secondary-100: oklch(95.969% 0.05742 185.622);
-$bj-color-secondary-50: oklch(98.541% 0.01595 187.749);
+$bj-color-primary: oklch(54.616% 0.21529 262.896);
+$bj-color-primary-950: oklch(28.226% 0.08749 267.947);
+$bj-color-primary-900: oklch(37.907% 0.13782 265.536);
+$bj-color-primary-800: oklch(42.446% 0.18094 265.652);
+$bj-color-primary-700: oklch(48.821% 0.21724 264.392);
+$bj-color-primary-600: $bj-color-primary;
+$bj-color-primary-500: oklch(62.31% 0.1881 259.83);
+$bj-color-primary-400: oklch(71.375% 0.14347 254.643);
+$bj-color-primary-300: oklch(80.908% 0.09569 251.839);
+$bj-color-primary-200: oklch(88.235% 0.05716 254.166);
+$bj-color-primary-100: oklch(93.192% 0.0317 255.644);
+$bj-color-primary-50: oklch(97.048% 0.01429 254.737);
+
+$bj-color-secondary: oklch(69.588% 0.14907 162.508);
+$bj-color-secondary-950: oklch(26.21% 0.04875 172.586);
+$bj-color-secondary-900: oklch(37.805% 0.07303 168.972);
+$bj-color-secondary-800: oklch(43.181% 0.08647 166.944);
+$bj-color-secondary-700: oklch(50.814% 0.10493 165.642);
+$bj-color-secondary-600: oklch(59.598% 0.12741 163.254);
+$bj-color-secondary-500: $bj-color-secondary;
+$bj-color-secondary-400: oklch(77.296% 0.15348 163.254);
+$bj-color-secondary-300: oklch(84.52% 0.12994 165.018);
+$bj-color-secondary-200: oklch(90.495% 0.08947 164.212);
+$bj-color-secondary-100: oklch(95.046% 0.05071 163.166);
+$bj-color-secondary-50: oklch(97.932% 0.02065 166.41);
 
 $bj-color-tertiary: oklch(55.754% 0.2526 302.319);
 $bj-color-tertiary-950: oklch(29.052% 0.1433 302.715);

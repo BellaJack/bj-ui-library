@@ -45,19 +45,6 @@
     --bj-color-secondary-100: #{colors.$bj-color-secondary-100};
     --bj-color-secondary-50: #{colors.$bj-color-secondary-50};
 
-    --bj-color-tertiary: #{colors.$bj-color-tertiary};
-    --bj-color-tertiary-950: #{colors.$bj-color-tertiary-950};
-    --bj-color-tertiary-900: #{colors.$bj-color-tertiary-900};
-    --bj-color-tertiary-800: #{colors.$bj-color-tertiary-800};
-    --bj-color-tertiary-700: #{colors.$bj-color-tertiary-700};
-    --bj-color-tertiary-600: #{colors.$bj-color-tertiary-600};
-    --bj-color-tertiary-500: #{colors.$bj-color-tertiary-500};
-    --bj-color-tertiary-400: #{colors.$bj-color-tertiary-400};
-    --bj-color-tertiary-300: #{colors.$bj-color-tertiary-300};
-    --bj-color-tertiary-200: #{colors.$bj-color-tertiary-200};
-    --bj-color-tertiary-100: #{colors.$bj-color-tertiary-100};
-    --bj-color-tertiary-50: #{colors.$bj-color-tertiary-50};
-
     --bj-color-gray: #{colors.$bj-color-gray};
     --bj-color-gray-950: #{colors.$bj-color-gray-950};
     --bj-color-gray-900: #{colors.$bj-color-gray-900};
@@ -88,11 +75,9 @@
     /* Main Color */
     --bj-color-primary-main: var(--bj-color-primary-800);
     --bj-color-secondary-main: var(--bj-color-secondary-700);
-    --bj-color-tertiary-main: var(--bj-color-tertiary-700);
 
     --bj-color-primary-main-on-dark: var(--bj-color-primary-200);
     --bj-color-secondary-main-on-dark: var(--bj-color-secondary-300);
-    --bj-color-tertiary-main-on-dark: var(--bj-color-tertiary-300);
 
     /* Button */
     --bj-color-button-primary: var(--bj-color-primary-main);
@@ -103,6 +88,8 @@
     --bj-color-button-on-contrast: var(--bj-surface-ground);
     --bj-color-button-danger: color-mix(in oklch, var(--bj-color-error) 88%, var(--bj-color-black));
     --bj-color-button-on-danger: var(--bj-color-white);
+    --bj-color-button-warning: color-mix(in oklch, var(--bj-color-warning) 88%, var(--bj-color-black));
+    --bj-color-button-on-warning: var(--bj-color-white);
 
     --bj-color-input-background: var(--bj-color-white);
     --bj-color-input-text: var(--bj-color-body-main);

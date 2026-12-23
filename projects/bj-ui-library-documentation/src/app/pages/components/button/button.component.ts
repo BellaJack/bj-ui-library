@@ -32,7 +32,7 @@ export class ButtonComponent {
     },
     {
       property: 'severity',
-      type: `'primary' | 'secondary' | 'contrast' | 'danger'`,
+      type: `'primary' | 'contrast' | 'danger' | 'warning'`,
       default: `'primary'`,
       required: false,
       description: 'Color and meaning of the button.',
