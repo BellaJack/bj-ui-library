@@ -43,3 +43,5 @@ export type UiBadgePosition = 'left' | 'right';
 export type UiButtonVariant = 'solid' | 'outline' | 'text';
 export type UiButtonSeverity = 'primary' | 'secondary' | 'contrast' | 'danger';
 export type UiButtonType = 'button' | 'submit' | 'reset';
+
+export type UiMessageSeverity = 'info' | 'success' | 'warning' | 'error';
