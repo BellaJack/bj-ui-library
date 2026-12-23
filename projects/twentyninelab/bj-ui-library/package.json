@@ -1,6 +1,6 @@
 {
   "name": "@twentyninelab/bj-ui-library",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "peerDependencies": {
     "@angular/common": "^22.2.0",
     "@angular/core": "^22.2.0"
@@ -8,5 +8,16 @@
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "exports": {
+    "./styles": {
+      "sass": "./styles/styles.scss"
+    },
+    "./styles/settings": {
+      "sass": "./styles/bj-ux-kit/01-settings/_index.scss"
+    },
+    "./styles/tools": {
+      "sass": "./styles/bj-ux-kit/02-tools/_index.scss"
+    }
+  }
 }

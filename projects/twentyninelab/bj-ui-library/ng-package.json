@@ -3,5 +3,12 @@
   "dest": "../../../dist/twentyninelab/bj-ui-library",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    {
+      "input": "assets/styles",
+      "glob": "**/*.scss",
+      "output": "styles"
+    }
+  ]
 }
