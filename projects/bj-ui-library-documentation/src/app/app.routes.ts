@@ -3,6 +3,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { AccordionComponent } from './pages/components/accordion/accordion.component';
 import { AvatarPageComponent } from './pages/components/avatar/avatar.component';
 import { BadgeComponent } from './pages/components/badge/badge.component';
+import { BreadcrumbComponent } from './pages/components/breadcrumb/breadcrumb.component';
 import { ButtonComponent } from './pages/components/button/button.component';
 import { EmptyStateComponent } from './pages/components/empty-state/empty-state.component';
 import { FormFieldComponent } from './pages/components/form-field/form-field.component';
@@ -19,6 +20,7 @@ export const routes: Routes = [
   { path: 'components/accordion', component: AccordionComponent },
   { path: 'components/avatar', component: AvatarPageComponent },
   { path: 'components/badge', component: BadgeComponent },
+  { path: 'components/breadcrumb', component: BreadcrumbComponent },
   { path: 'components/button', component: ButtonComponent },
   { path: 'components/empty-state', component: EmptyStateComponent },
   { path: 'components/form-field', component: FormFieldComponent },

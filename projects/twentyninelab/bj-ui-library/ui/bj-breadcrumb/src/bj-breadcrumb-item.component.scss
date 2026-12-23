@@ -1,0 +1,33 @@
+:host(.bj-breadcrumb__item) {
+    align-items: center;
+    display: flex;
+    gap: .5rem;
+    max-inline-size: 100%;
+    min-block-size: 1.5rem;
+}
+
+// Drawn with borders, so screen readers do not read the separator
+:host(.bj-breadcrumb__item:not(:last-child))::after {
+    block-size: .5rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    content: '';
+    flex-shrink: 0;
+    inline-size: .5rem;
+    margin-inline: .25rem .75rem;
+    opacity: .7;
+    transform: rotate(45deg);
+}
+
+:host(.bj-breadcrumb__item:dir(rtl):not(:last-child))::after {
+    transform: rotate(-135deg);
+}
+
+.bj-breadcrumb__text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    &[aria-current] {
+        font-weight: var(--bj-font-weight-bold);
+    }
+}
