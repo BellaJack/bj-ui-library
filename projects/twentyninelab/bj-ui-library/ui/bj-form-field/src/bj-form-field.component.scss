@@ -1,0 +1,25 @@
+:host(.bj-form-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-form-field-gap, calc(var(--u-spacing-unit) / 2));
+    inline-size: 100%;
+}
+
+.bj-form-field__label {
+    font-weight: var(--bj-font-weight-bold);
+}
+
+.bj-form-field__note {
+    font-weight: var(--bj-font-weight-regular, 400);
+}
+
+.bj-form-field__note,
+.bj-form-field__hint,
+.bj-form-field__error {
+    font-size: .875rem;
+}
+
+// The body color darkens the red in the light theme and lightens it in the dark one
+.bj-form-field__error {
+    color: var(--bj-form-field-error-color, color-mix(in srgb, var(--bj-color-error) 70%, var(--bj-color-body-main)));
+}

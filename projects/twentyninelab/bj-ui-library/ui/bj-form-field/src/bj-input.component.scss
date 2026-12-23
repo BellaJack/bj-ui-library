@@ -1,0 +1,8 @@
+:host(textarea) {
+    min-block-size: 6rem;
+    resize: vertical;
+}
+
+:host([aria-invalid='true']) {
+    --bj-color-input-border: color-mix(in srgb, var(--bj-color-error) 70%, var(--bj-color-body-main));
+}
