@@ -28,7 +28,7 @@ export class AvatarPageComponent {
       type: 'string',
       default: '-',
       required: true,
-      description: 'Name of the person. The avatar shows its first two characters in uppercase.',
+      description: 'Name of the person. The avatar shows its first two characters in uppercase and exposes the full name to assistive technology.',
     },
     {
       property: 'size',
@@ -49,7 +49,7 @@ export class AvatarPageComponent {
   readonly overviewCode = codeExample(
     `<bj-avatar userName="Ada Lovelace" />`,
     `<!-- These styles live in the Angular component -->
-<div class="bj-avatar">AD</div>`,
+<div class="bj-avatar" role="img" aria-label="Ada Lovelace">AD</div>`,
   );
 
   readonly sizesCode = codeExample(
@@ -58,16 +58,16 @@ export class AvatarPageComponent {
 <bj-avatar userName="Ada Lovelace" size="large" />
 <bj-avatar userName="Ada Lovelace" size="extra-large" />`,
     `<!-- These styles live in the Angular component -->
-<div class="bj-avatar bj-avatar--small">AD</div>
-<div class="bj-avatar">AD</div>
-<div class="bj-avatar bj-avatar--large">AD</div>
-<div class="bj-avatar bj-avatar--extra-large">AD</div>`,
+<div class="bj-avatar bj-avatar--small" role="img" aria-label="Ada Lovelace">AD</div>
+<div class="bj-avatar" role="img" aria-label="Ada Lovelace">AD</div>
+<div class="bj-avatar bj-avatar--large" role="img" aria-label="Ada Lovelace">AD</div>
+<div class="bj-avatar bj-avatar--extra-large" role="img" aria-label="Ada Lovelace">AD</div>`,
   );
 
   readonly shapeCode = codeExample(
     `<bj-avatar userName="Ada Lovelace" shape="square" />`,
     `<!-- These styles live in the Angular component -->
-<div class="bj-avatar bj-avatar--square">AD</div>`,
+<div class="bj-avatar bj-avatar--square" role="img" aria-label="Ada Lovelace">AD</div>`,
   );
 
   readonly customCode = codeExample(
@@ -78,6 +78,8 @@ export class AvatarPageComponent {
     `<!-- These styles live in the Angular component -->
 <div
   class="bj-avatar"
+  role="img"
+  aria-label="Ada Lovelace"
   style="--bj-avatar-background: var(--bj-color-secondary-800); --bj-avatar-color: var(--bj-color-white)">
   AD
 </div>`,

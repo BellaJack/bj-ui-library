@@ -9,7 +9,7 @@
   font-size: var(--bj-avatar-font-size, 1rem);
   justify-content: center;
   text-transform: var(--bj-avatar-text-transform, uppercase);
-  width: var(--bj-avatar-size, 40px);
+  width: var(--bj-avatar-size, 2.5rem);
 
   &.bj-avatar--square {
     --bj-avatar-border-radius: 0;
@@ -17,17 +17,17 @@
 
   &.bj-avatar {
     &--small {
-      --bj-avatar-size: 32px;
+      --bj-avatar-size: 2rem;
       font-size: var(--bj-avatar-xs-font-size, 0.875rem);
     }
 
     &--large {
-      --bj-avatar-size: 60px;
+      --bj-avatar-size: 3.75rem;
       font-size: var(--bj-avatar-lg-font-size, 1.125rem);
     }
 
     &--extra-large {
-      --bj-avatar-size: 80px;
+      --bj-avatar-size: 5rem;
       font-size: var(--bj-avatar-xl-font-size, 1.5rem);
     }
   }
