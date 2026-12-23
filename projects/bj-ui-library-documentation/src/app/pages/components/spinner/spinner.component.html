@@ -1,0 +1,84 @@
+<bj-doc-page [title]="'Spinner'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>Tells that a page or a section is loading.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-spinner label="Loading the invitation" />
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Circle: decorative, it turns while loading.</li>
+                <li>Label: tells what is loading.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>When the shape of the content is not known yet.</li>
+                    <li>While people wait for the result of an action that takes the whole page.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>When the shape of the content is known: use a skeleton.</li>
+                    <li>Inside a button: use its <code>isLoading</code> input.</li>
+                    <li>For very short waits, where it would only flash.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Tell what is loading: "Loading the invitation", not only "Loading".</li>
+                <li>Translate the label.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>The component is a <code>status</code>: screen readers can read the label without moving the focus.</li>
+                <li>Not every screen reader reads a status that enters the page together with its text. When the message matters, keep a <code>role="status"</code> element in the page and change its text.</li>
+                <li>The label is always there for assistive technology, also with <code>isLabelHidden</code>.</li>
+                <li>With reduced motion the circle fades instead of turning.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Small, with a hidden label'" [titleLevel]="3">
+                <p>For a small section, when the context is clear on screen.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="smallCode">
+                <bj-spinner label="Loading the comments" size="sm" isLabelHidden />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Large'" [titleLevel]="3">
+                <p>For a whole page.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="largeCode">
+                <bj-spinner label="Checking your email address" size="lg" />
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
