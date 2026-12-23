@@ -1,0 +1,43 @@
+@if (pageCount() > 1) {
+    <nav [attr.aria-label]="label()">
+        <ul class="bj-pagination__list">
+            <li>
+                <!-- `disabled` would drop the keyboard focus on reaching the first or the last page -->
+                <button
+                    type="button"
+                    class="bj-pagination__button"
+                    [attr.aria-disabled]="currentPage() === 1 ? 'true' : null"
+                    [attr.aria-label]="previousLabel()"
+                    (click)="goTo(currentPage() - 1)">
+                    <bj-icon class="bj-pagination__arrow" icon="fas fa-chevron-left"></bj-icon>
+                </button>
+            </li>
+            @for (item of items(); track item.key) {
+                @if (item.page; as number) {
+                    <li [class]="compactClass(number)">
+                        <button
+                            type="button"
+                            class="bj-pagination__button"
+                            [attr.aria-current]="number === currentPage() ? 'page' : null"
+                            [attr.aria-label]="pageLabel() + ' ' + number"
+                            (click)="goTo(number)">
+                            {{ number }}
+                        </button>
+                    </li>
+                } @else {
+                    <li class="bj-pagination__gap" aria-hidden="true">…</li>
+                }
+            }
+            <li>
+                <button
+                    type="button"
+                    class="bj-pagination__button"
+                    [attr.aria-disabled]="currentPage() === pageCount() ? 'true' : null"
+                    [attr.aria-label]="nextLabel()"
+                    (click)="goTo(currentPage() + 1)">
+                    <bj-icon class="bj-pagination__arrow" icon="fas fa-chevron-right"></bj-icon>
+                </button>
+            </li>
+        </ul>
+    </nav>
+}

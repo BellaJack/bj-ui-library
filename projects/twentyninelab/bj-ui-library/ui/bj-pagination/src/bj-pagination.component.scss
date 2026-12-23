@@ -1,0 +1,86 @@
+:host(.bj-pagination) {
+    container-type: inline-size;
+    display: block;
+    inline-size: 100%;
+}
+
+.bj-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    justify-content: var(--bj-pagination-justify, center);
+}
+
+.bj-pagination__button,
+.bj-pagination__gap {
+    align-items: center;
+    block-size: 2.75rem;
+    display: flex;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+}
+
+.bj-pagination__button {
+    background: none;
+    border: 2px solid transparent;
+    border-radius: var(--bj-size-input-border-radius);
+    color: var(--bj-color-body-main);
+    cursor: pointer;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    padding-inline: .5rem;
+
+    &:hover {
+        border-color: var(--bj-color-input-border);
+    }
+
+    &[aria-current] {
+        background-color: var(--bj-color-button-primary);
+        // Forced colors remove the background but keep the border
+        border-color: var(--bj-color-button-primary);
+        color: var(--bj-color-button-on-primary);
+        font-weight: var(--bj-font-weight-bold);
+    }
+
+    &[aria-disabled] {
+        border-color: transparent;
+        cursor: default;
+        opacity: .4;
+    }
+}
+
+// Narrower than nine buttons in a row, the most there are with one sibling on each side
+@container (max-width: 26.75rem) {
+    .bj-pagination__list {
+        gap: 0;
+    }
+
+    .bj-pagination__button {
+        min-inline-size: 2.5rem;
+    }
+
+    .bj-pagination__gap,
+    .bj-pagination__compact-gap {
+        min-inline-size: 1.5rem;
+    }
+
+    .bj-pagination__compact-hidden,
+    .bj-pagination__compact-gap .bj-pagination__button {
+        display: none;
+    }
+
+    .bj-pagination__compact-gap {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+
+        &::before {
+            content: '…';
+            content: '…' / '';
+        }
+    }
+}
+
+.bj-pagination__arrow:dir(rtl) {
+    transform: scaleX(-1);
+}
