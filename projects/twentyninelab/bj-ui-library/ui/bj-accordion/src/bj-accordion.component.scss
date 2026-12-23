@@ -1,4 +1,4 @@
-// The reset removes the native outline from every button
+// The global outline is drawn inside the element, over the label: this button has no padding
 .bj-accordion__button:focus-visible {
     outline: 3px solid var(--bj-color-body-main);
     outline-offset: 2px;

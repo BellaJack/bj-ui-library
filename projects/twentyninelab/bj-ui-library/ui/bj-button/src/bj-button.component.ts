@@ -43,6 +43,14 @@ export class BjButtonComponent {
   readonly type = input<UiButtonType>('button');
   readonly isDisabled = input(false, { transform: booleanAttribute });
 
+  /**
+   * Shows a spinner in place of the icon and blocks the action, form submission included.
+   * The button keeps the keyboard focus, unlike with `isDisabled`. Ignored on links.
+   */
+  readonly isLoading = input(false, { transform: booleanAttribute });
+  /** Read by assistive technology after the text while loading. */
+  readonly loadingLabel = input<string>('Loading');
+
   /** Icon classes, e.g. `fas fa-floppy-disk`. */
   readonly icon = input<string>('');
   readonly iconPosition = input<UiIconPosition>('left');
@@ -56,6 +64,13 @@ export class BjButtonComponent {
   readonly ariaLabel = input<string>('');
   /** Extra classes for the element that looks like a button. */
   readonly classes = input<string>('');
+
+  protected readonly isBusy = computed(() => this.isLoading() && !this.isLink);
+
+  /** The spinner takes the place of the icon, or goes on the left when there is none. */
+  protected readonly spinnerPosition = computed(() =>
+    this.isBusy() ? (this.icon() ? this.iconPosition() : 'left') : null,
+  );
 
   protected readonly isTextHidden = computed(() => this.isIconOnly() && !!this.icon());
 
@@ -82,6 +97,14 @@ export class BjButtonComponent {
       return this.buttonClasses();
     }
 
-    return this.isDisabled() ? 'bj-button bj-button--disabled' : 'bj-button';
+    return this.isDisabled() || this.isBusy() ? 'bj-button bj-button--disabled' : 'bj-button';
   });
+
+  /** `aria-disabled` alone would not stop the keyboard, or Enter in a field of the form. */
+  protected blockWhileLoading(event: Event): void {
+    if (this.isBusy()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
 }
