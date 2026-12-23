@@ -62,7 +62,8 @@
               {
                 "glob": "**/*",
                 "input": "projects/bj-ui-library-documentation/public"
-              }
+              },
+              "projects/bj-ui-library-documentation/assets/images"
             ],
             "styles": [
               {

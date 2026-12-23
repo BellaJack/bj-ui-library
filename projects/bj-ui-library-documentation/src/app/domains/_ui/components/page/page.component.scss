@@ -3,8 +3,19 @@
 
 .bj-doc-page {
   display: grid;
-  gap: var(--u-spacing-y-md);
   grid-template-columns: minmax(0, 1fr);
+}
+
+.bj-doc-page-title,
+.bj-doc-page-content,
+.bj-doc-page-side-accordion {
+  background: var(--bj-surface-overlay);
+}
+
+.bj-doc-page-title,
+.bj-doc-page-content,
+.bj-doc-page-side-accordion {
+  padding-inline: var(--u-spacing-x-md);
 }
 
 .bj-doc-page-title {
@@ -13,10 +24,21 @@
   flex-wrap: wrap;
   gap: var(--u-spacing-y-xxs) var(--u-spacing-x-sm);
   justify-content: space-between;
+  padding-block: var(--u-spacing-y-xl);
 }
 
 .bj-doc-page-grid {
-  gap: var(--u-spacing-y-md);
+  gap: var(--u-spacing-y-sm);
+}
+
+.bj-doc-page-content {
+  border-bottom-left-radius: var(--bj-radius-xs);
+  border-bottom-right-radius: var(--bj-radius-xs);
+  padding-block-end: var(--u-spacing-y-xl);
+}
+
+.bj-doc-page-side-accordion {
+  padding-block-end: var(--u-spacing-y-md);
 }
 
 // Chosen with CSS and not in the template: the width is unknown while prerendering
@@ -27,9 +49,10 @@
 @include mediaQueries.respond-above(breakpoints.$screen-xl) {
   .bj-doc-page {
     grid-template-areas:
-      'title title'
+      'title side'
       'content side';
     grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: var(--bj-layout-elements-spacing, 2rem);
   }
 
   .bj-doc-page-title {
@@ -37,7 +60,6 @@
   }
 
   .bj-doc-page-content {
-    background: var(--bj-surface-overlay);
     grid-area: content;
   }
 

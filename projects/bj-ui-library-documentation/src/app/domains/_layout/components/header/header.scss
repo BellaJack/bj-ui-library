@@ -13,6 +13,7 @@
   position: fixed;
   top: 0;
   width: 100vw;
+  z-index: var(--bj-layout-topbar-z-index, 1000);
 
   &__logo {
     flex-grow: 1;

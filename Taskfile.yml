@@ -1,0 +1,41 @@
+version: '3'
+
+tasks:
+  build-and-pack:
+    desc: "Build the library, pack it and copy the tgz. Optional: DEST=<path>"
+    cmds:
+      - task: build
+      - task: pack
+      - task: copy-tgz
+        vars:
+          DEST: '{{.DEST}}'
+
+  clean:
+    desc: Remove the dist folder
+    cmds:
+      - cmd: powershell -Command "Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue"
+        platforms: [windows]
+      - cmd: rm -rf dist
+        platforms: [linux, darwin]
+
+  build:
+    desc: Build the Angular library
+    cmds:
+      - npm run build:lib
+
+  pack:
+    desc: Run npm pack inside dist/twentyninelab/bj-ui-library
+    dir: dist/twentyninelab/bj-ui-library
+    cmds:
+      - npm pack
+
+  copy-tgz:
+    desc: "Copy the generated tgz to DEST (default: project root). Usage: task copy-tgz DEST=<path>"
+    dir: dist/twentyninelab/bj-ui-library
+    vars:
+      TARGET: '{{if .DEST}}{{.DEST}}{{else}}{{.ROOT_DIR}}{{end}}'
+    cmds:
+      - cmd: powershell -Command "Copy-Item *.tgz -Destination '{{.TARGET}}'"
+        platforms: [windows]
+      - cmd: cp *.tgz {{.TARGET}}
+        platforms: [linux, darwin]
