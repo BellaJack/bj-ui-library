@@ -1,0 +1,47 @@
+:host(.bj-spinner) {
+    --bj-spinner-size: 3rem;
+
+    align-items: center;
+    color: var(--bj-color-body-main);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-gap);
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+:host(.bj-spinner--sm) {
+    --bj-spinner-size: 1.5rem;
+}
+
+:host(.bj-spinner--lg) {
+    --bj-spinner-size: 4.5rem;
+}
+
+.bj-spinner__circle {
+    animation: bj-spinner-turn 1s linear infinite;
+    block-size: var(--bj-spinner-size);
+    border: calc(var(--bj-spinner-size) / 10) solid var(--bj-spinner-color, var(--bj-color-button-primary));
+    // Transparent and not lighter, so it stays a gap also with forced colors
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    flex-shrink: 0;
+    inline-size: var(--bj-spinner-size);
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: bj-spinner-pulse 2s ease-in-out infinite;
+    }
+}
+
+@keyframes bj-spinner-turn {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes bj-spinner-pulse {
+    50% {
+        opacity: .4;
+    }
+}
