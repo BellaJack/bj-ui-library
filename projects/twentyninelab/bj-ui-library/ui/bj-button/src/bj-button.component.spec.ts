@@ -100,7 +100,7 @@ describe('BjButtonComponent', () => {
     });
 
     for (const variant of ['solid', 'outline', 'text'] as const) {
-      for (const severity of ['primary', 'secondary', 'contrast', 'danger'] as const) {
+      for (const severity of ['primary', 'contrast', 'danger', 'warning'] as const) {
         it(`composes the classes of ${variant}/${severity}`, async () => {
           host.variant.set(variant);
           host.severity.set(severity);
