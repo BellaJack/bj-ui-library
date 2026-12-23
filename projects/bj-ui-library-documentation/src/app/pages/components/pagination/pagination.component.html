@@ -1,0 +1,84 @@
+<bj-doc-page [title]="'Pagination'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>Buttons to browse a long list split into pages.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-pagination [total]="120" [(page)]="page" />
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Previous and next: one page at a time.</li>
+                <li>Pages: the first, the last, the current one and those next to it.</li>
+                <li>Gap: the pages left out. In a narrow space only the first, the last and the current page are visible.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>For a long list that the server sends one page at a time.</li>
+                    <li>When people need to go back to a page they have already seen.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For a list that fits in one page: the component shows nothing.</li>
+                    <li>For the steps of a process.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Tell how many elements there are near the list, for example "120 items".</li>
+                <li>Translate all the labels: they are the only text a screen reader gets.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>The component is a <code>nav</code>. Give each one its own <code>label</code> when a page has more than one.</li>
+                <li>The current page has <code>aria-current="page"</code>.</li>
+                <li>On the first and the last page the arrows are <code>aria-disabled</code> and keep the focus.</li>
+                <li>The component does not announce the new results: after a change, move the focus to the heading of the list or tell the page in an element with <code>role="status"</code>.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Few pages'" [titleLevel]="3">
+                <p>Up to seven pages there are no gaps.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="fewCode">
+                <bj-pagination label="Pages of the archive" [total]="45" [pageSize]="15" />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'More pages around the current one'" [titleLevel]="3">
+                <p>Use <code>siblingCount</code> when there is room.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="siblingsCode">
+                <bj-pagination label="Pages of the catalogue" [total]="200" [page]="10" [siblingCount]="2" />
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
