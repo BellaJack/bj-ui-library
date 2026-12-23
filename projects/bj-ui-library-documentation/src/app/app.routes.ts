@@ -17,6 +17,7 @@ import { SearchComponent } from './pages/components/search/search.component';
 import { SegmentedControlComponent } from './pages/components/segmented-control/segmented-control.component';
 import { SkeletonComponent } from './pages/components/skeleton/skeleton.component';
 import { SpinnerComponent } from './pages/components/spinner/spinner.component';
+import { SwitchComponent } from './pages/components/switch/switch.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -37,4 +38,5 @@ export const routes: Routes = [
   { path: 'components/segmented-control', component: SegmentedControlComponent },
   { path: 'components/skeleton', component: SkeletonComponent },
   { path: 'components/spinner', component: SpinnerComponent },
+  { path: 'components/switch', component: SwitchComponent },
 ];

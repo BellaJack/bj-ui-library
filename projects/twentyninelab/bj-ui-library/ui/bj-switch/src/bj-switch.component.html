@@ -1,0 +1,12 @@
+<label class="bj-switch__label">
+    <input
+        #control
+        type="checkbox"
+        role="switch"
+        class="bj-switch__control"
+        [checked]="isChecked()"
+        [disabled]="isControlDisabled()"
+        (change)="toggle(control.checked)"
+        (blur)="onTouched()" />
+    <span [class.u-v-hidden]="isLabelHidden()">{{ label() }}</span>
+</label>

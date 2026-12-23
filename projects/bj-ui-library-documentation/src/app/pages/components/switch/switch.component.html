@@ -1,0 +1,92 @@
+<bj-doc-page [title]="'Switch'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>Turns something on and off right away.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-switch label="Only unread" [(isChecked)]="isOnlyUnread" />
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Control: a native checkbox with the <code>switch</code> role.</li>
+                <li>Label: tells what it turns on. It can be pressed too.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>For a setting or a filter that works as soon as it changes.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>In a form that people send with a button: use a checkbox.</li>
+                    <li>To choose between two options with their own names: use a segmented control.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Name what is on: "Only unread", not "Show or hide the read ones".</li>
+                <li>Do not change the label with the state: the switch already tells it.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>Screen readers read it as a switch, on or off.</li>
+                <li><kbd>Space</kbd> changes the state, and the label makes the area to press larger.</li>
+                <li>The label is required. With <code>isLabelHidden</code> it is still read by assistive technology.</li>
+                <li>The state is told by the position of the thumb as well as by the color.</li>
+                <li>When the change fails, put the old state back and tell it in a message.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Reactive forms'" [titleLevel]="3">
+                <p>Bind a form control as with any other field.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="formCode">
+                <bj-switch label="Email notifications" [formControl]="email" />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Hidden label'" [titleLevel]="3">
+                <p>Use it when a text next to the switch already tells what it does.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="hiddenLabelCode">
+                <bj-switch label="Notifications from Garage" isLabelHidden />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Disabled'" [titleLevel]="3">
+                <p>Tell near the switch why it cannot change.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="disabledCode">
+                <bj-switch label="Automatic backup" isDisabled [isChecked]="true" />
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

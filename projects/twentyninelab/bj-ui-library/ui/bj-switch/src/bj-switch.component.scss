@@ -1,0 +1,84 @@
+:host(.bj-switch) {
+    display: inline-flex;
+    max-inline-size: 100%;
+}
+
+.bj-switch__label {
+    align-items: center;
+    color: var(--bj-color-body-main);
+    cursor: pointer;
+    display: inline-flex;
+    gap: var(--bj-gap);
+    min-block-size: 2.75rem;
+    position: relative;
+
+    &:has(:disabled) {
+        cursor: default;
+        opacity: .5;
+    }
+}
+
+.bj-switch__control {
+    appearance: none;
+    background-color: var(--bj-color-input-background);
+    border: var(--bj-size-input-border-size) solid var(--bj-color-input-border);
+    border-radius: 1rem;
+    block-size: 1.75rem;
+    cursor: inherit;
+    flex-shrink: 0;
+    inline-size: 3rem;
+    margin: 0;
+    padding: 0;
+    position: relative;
+
+    &::before {
+        background-color: var(--bj-color-input-border);
+        block-size: 1rem;
+        border-radius: 50%;
+        content: '';
+        inline-size: 1rem;
+        inset-block-start: 50%;
+        inset-inline-start: .25rem;
+        position: absolute;
+        transform: translateY(-50%);
+        transition: inset-inline-start .15s;
+    }
+
+    &:checked {
+        background-color: var(--bj-color-button-primary);
+        border-color: var(--bj-color-button-primary);
+
+        &::before {
+            background-color: var(--bj-color-button-on-primary);
+            inset-inline-start: calc(100% - 1.25rem);
+        }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--bj-color-a11y-outline);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before {
+            transition: none;
+        }
+    }
+
+    // Forced colors remove the backgrounds, so the thumb would disappear
+    @media (forced-colors: active) {
+        &::before {
+            background-color: ButtonText;
+            forced-color-adjust: none;
+        }
+
+        &:checked {
+            background-color: Highlight;
+            forced-color-adjust: none;
+
+            &::before {
+                background-color: HighlightText;
+            }
+        }
+    }
+}
