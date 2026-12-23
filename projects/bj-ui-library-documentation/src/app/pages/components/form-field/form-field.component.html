@@ -25,7 +25,7 @@
         <hr />
 
         <h2 class="bj-ty-heading-2">Usage</h2>
-        <div class="bj-grid bj-grid--lg-2">
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
             <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
                 <ul>
                     <li>Around every text control of a form.</li>
@@ -42,7 +42,7 @@
             </bj-doc-card>
         </div>
 
-        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
             <ul>
                 <li>Keep the label short, and do not repeat it in the placeholder.</li>
                 <li>Say in the error how to fix the problem: "Enter a date after today", not "Invalid date".</li>
@@ -50,7 +50,7 @@
             </ul>
         </bj-doc-card>
 
-        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
                 <li>A projected <code>bjInput</code> gets its <code>id</code>, <code>aria-describedby</code> and <code>aria-invalid</code> on its own.</li>
                 <li>If the control has its own static <code>id</code> or <code>aria-describedby</code>, the field keeps them.</li>

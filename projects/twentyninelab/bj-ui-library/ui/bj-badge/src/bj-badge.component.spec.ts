@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UiRadius } from '@twentyninelab/bj-ui-library/models/ui';
+import { UiBadgeSeverity, UiRadius } from '@twentyninelab/bj-ui-library/models/ui';
 import { BjBadgeComponent } from './bj-badge.component';
 
 @Component({
@@ -12,6 +12,7 @@ import { BjBadgeComponent } from './bj-badge.component';
       [contentClass]="contentClass()"
       [iconPosition]="iconPosition()"
       [radius]="radius()"
+      [severity]="severity()"
       [size]="size()"
       [style]="style()"
       [variant]="variant()"
@@ -27,6 +28,7 @@ class BadgeHostComponent {
   readonly contentClass = signal('');
   readonly iconPosition = signal<'left' | 'right'>('left');
   readonly radius = signal<UiRadius>('small');
+  readonly severity = signal<UiBadgeSeverity | null>(null);
   readonly size = signal('');
   readonly style = signal('');
   readonly variant = signal('');
@@ -68,6 +70,15 @@ describe('BjBadgeComponent', () => {
       for (const className of classes) {
         expect(badge().classList).toContain(className);
       }
+    });
+  }
+
+  for (const severity of ['info', 'success', 'warning', 'error'] satisfies UiBadgeSeverity[]) {
+    it(`replaces the background with the colors of ${severity}`, async () => {
+      host.severity.set(severity);
+      await fixture.whenStable();
+
+      expect(classNames()).toEqual(['bj-badge', `bj-badge--severity-${severity}`, 'bj-radius-xxs']);
     });
   }
 

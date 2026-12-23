@@ -67,14 +67,27 @@
         <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
 
         <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Severity'" [titleLevel]="3">
+                <p>Use <code>severity</code> for a status. Leave it out for a neutral one, such as a tag.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="severityCode">
+                <div class="bj-flex bj-gap-medium" style="flex-wrap: wrap">
+                    <bj-badge severity="info">Waiting</bj-badge>
+                    <bj-badge severity="success">Active</bj-badge>
+                    <bj-badge severity="warning">Expires soon</bj-badge>
+                    <bj-badge severity="error">Expired</bj-badge>
+                </div>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
             <bj-doc-explanation-wrap [title]="'Background'" [titleLevel]="3">
-                <p>Any <code>bj-bg</code> utility works. Status colors suit status badges.</p>
+                <p>Any <code>bj-bg</code> utility works, for a category that is not a status.</p>
             </bj-doc-explanation-wrap>
             <bj-doc-code-example [code]="backgroundCode">
                 <div class="bj-flex bj-gap-medium">
-                    <bj-badge backgroundColor="bj-bg-status-success">Active</bj-badge>
-                    <bj-badge backgroundColor="bj-bg-status-warning">Pending</bj-badge>
-                    <bj-badge backgroundColor="bj-bg-status-error">Failed</bj-badge>
+                    <bj-badge backgroundColor="bj-bg-primary-100">Books</bj-badge>
+                    <bj-badge backgroundColor="bj-bg-secondary-200">Garden</bj-badge>
                 </div>
             </bj-doc-code-example>
         </div>
