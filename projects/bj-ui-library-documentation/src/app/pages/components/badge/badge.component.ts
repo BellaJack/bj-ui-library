@@ -32,7 +32,14 @@ export class BadgeComponent {
       type: 'string',
       default: `'bj-bg-gray-300'`,
       required: false,
-      description: 'Background utility class.',
+      description: 'Background utility class. Ignored when there is a <code>severity</code>.',
+    },
+    {
+      property: 'severity',
+      type: `'info' | 'success' | 'warning' | 'error' | null`,
+      default: 'null',
+      required: false,
+      description: 'Colors of a status.',
     },
     {
       property: 'size',
@@ -91,14 +98,24 @@ export class BadgeComponent {
 <div class="bj-badge bj-radius-xxs bj-bg-gray-300">New</div>`,
   );
 
-  readonly backgroundCode = codeExample(
-    `<bj-badge backgroundColor="bj-bg-status-success">Active</bj-badge>
-<bj-badge backgroundColor="bj-bg-status-warning">Pending</bj-badge>
-<bj-badge backgroundColor="bj-bg-status-error">Failed</bj-badge>`,
+  readonly severityCode = codeExample(
+    `<bj-badge severity="info">Waiting</bj-badge>
+<bj-badge severity="success">Active</bj-badge>
+<bj-badge severity="warning">Expires soon</bj-badge>
+<bj-badge severity="error">Expired</bj-badge>`,
     `${stylesNote}
-<div class="bj-badge bj-radius-xxs bj-bg-status-success">Active</div>
-<div class="bj-badge bj-radius-xxs bj-bg-status-warning">Pending</div>
-<div class="bj-badge bj-radius-xxs bj-bg-status-error">Failed</div>`,
+<div class="bj-badge bj-radius-xxs bj-badge--severity-info">Waiting</div>
+<div class="bj-badge bj-radius-xxs bj-badge--severity-success">Active</div>
+<div class="bj-badge bj-radius-xxs bj-badge--severity-warning">Expires soon</div>
+<div class="bj-badge bj-radius-xxs bj-badge--severity-error">Expired</div>`,
+  );
+
+  readonly backgroundCode = codeExample(
+    `<bj-badge backgroundColor="bj-bg-primary-100">Books</bj-badge>
+<bj-badge backgroundColor="bj-bg-secondary-200">Garden</bj-badge>`,
+    `${stylesNote}
+<div class="bj-badge bj-radius-xxs bj-bg-primary-100">Books</div>
+<div class="bj-badge bj-radius-xxs bj-bg-secondary-200">Garden</div>`,
   );
 
   readonly sizesCode = codeExample(

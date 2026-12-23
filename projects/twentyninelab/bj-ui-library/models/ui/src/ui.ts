@@ -39,6 +39,7 @@ export type UiIconSize = UiSize;
 export type UiIconSquareSize = 'square-small' | 'square-default';
 
 export type UiBadgePosition = 'left' | 'right';
+export type UiBadgeSeverity = 'info' | 'success' | 'warning' | 'error';
 
 export type UiButtonVariant = 'solid' | 'outline' | 'text';
 export type UiButtonSeverity = 'primary' | 'contrast' | 'danger' | 'warning' | 'success';

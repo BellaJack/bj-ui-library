@@ -30,4 +30,27 @@
     &--icon-right {
         flex-direction: row-reverse;
     }
+
+    // The text is always dark, so every status is a light tint of its color.
+    &[class*='bj-badge--severity-'] {
+        background-color: color-mix(in srgb, var(--bj-badge-severity) 20%, var(--bj-color-white));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bj-badge-severity) 50%, var(--bj-color-white));
+        color: var(--bj-color-body-main);
+    }
+
+    &--severity-info {
+        --bj-badge-severity: var(--bj-color-primary-500);
+    }
+
+    &--severity-success {
+        --bj-badge-severity: var(--bj-color-success);
+    }
+
+    &--severity-warning {
+        --bj-badge-severity: var(--bj-color-warning);
+    }
+
+    &--severity-error {
+        --bj-badge-severity: var(--bj-color-error);
+    }
 }
