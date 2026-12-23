@@ -1,0 +1,85 @@
+<bj-doc-page [title]="'Breadcrumb'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>The path from the home page to the current one.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-breadcrumb>
+                  <li bjBreadcrumbItem><a routerLink="/">Home</a></li>
+                  <li bjBreadcrumbItem><a routerLink="/components/button">Components</a></li>
+                  <li bjBreadcrumbItem isCurrent>Breadcrumb</li>
+                </bj-breadcrumb>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Navigation: a <code>nav</code> with an ordered list.</li>
+                <li>Step: a <code>li</code> with <code>bjBreadcrumbItem</code> and a link that you project.</li>
+                <li>Icon: optional and decorative.</li>
+                <li>Current page: the last step, without a link.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>For pages at least two levels deep.</li>
+                    <li>When people can land on a page from a search or a link and need to know where it is.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For a site with one level of pages: the main menu is enough.</li>
+                    <li>For the steps of a process, or to go back to the previous page.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Use the same names as the titles of the pages.</li>
+                <li>Do not shorten the names: the path wraps on more lines when there is no room.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>The component is a <code>nav</code> with its own <code>label</code>: translate it.</li>
+                <li>Set <code>isCurrent</code> on the last step, so it gets <code>aria-current="page"</code>.</li>
+                <li>Use real links, with <code>href</code> or <code>routerLink</code>.</li>
+                <li>The separators are not read by screen readers.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'With an icon'" [titleLevel]="3">
+                <p>Use an icon to tell the kind of the first step, not on every step.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="iconCode">
+                <bj-breadcrumb label="Position of the toolbox">
+                  <li bjBreadcrumbItem icon="fas fa-layer-group"><a routerLink="/">My home</a></li>
+                  <li bjBreadcrumbItem><a routerLink="/components/button">Garage</a></li>
+                  <li bjBreadcrumbItem><a routerLink="/components/badge">Metal shelf</a></li>
+                  <li bjBreadcrumbItem isCurrent>Toolbox</li>
+                </bj-breadcrumb>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

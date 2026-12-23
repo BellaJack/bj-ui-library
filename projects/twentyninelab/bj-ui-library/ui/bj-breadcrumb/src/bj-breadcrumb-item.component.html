@@ -1,0 +1,6 @@
+@if (icon()) {
+    <bj-icon [icon]="icon()"></bj-icon>
+}
+<span class="bj-breadcrumb__text" [attr.aria-current]="isCurrent() ? 'page' : null">
+    <ng-content></ng-content>
+</span>
