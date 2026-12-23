@@ -35,6 +35,8 @@
     }
 
     &__copy-btn {
+        --bj-color-a11y-outline: var(--bj-color-white);
+
         align-items: center;
         aspect-ratio: 1;
         border: 1px solid var(--bj-color-white);
