@@ -2,6 +2,7 @@
     --bj-surface-ground: var(--bj-color-gray-950);
     --bj-color-body-main: var(--bj-color-white);
     --bj-surface-overlay: var(--bj-color-gray-900);
+    --bj-color-a11y-outline: var(--bj-color-white);
 
     --bj-color-button-primary: var(--bj-color-primary-main-on-dark);
     --bj-color-button-on-primary: var(--bj-color-gray-950);
@@ -9,5 +10,11 @@
     --bj-color-button-on-secondary: var(--bj-color-gray-950);
     --bj-color-button-danger: color-mix(in oklch, var(--bj-color-error) 70%, var(--bj-color-white));
     --bj-color-button-on-danger: var(--bj-color-gray-950);
+
+    --bj-color-input-background: var(--bj-color-gray-900);
+    --bj-color-input-border: var(--bj-color-gray-400);
+    --bj-color-input-placeholder-color: var(--bj-color-gray-400);
+    --bj-color-input-focused-background: var(--bj-color-gray-800);
+    --bj-color-input-disabled-background: var(--bj-color-gray-800);
 
 }

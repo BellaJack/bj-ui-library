@@ -6,20 +6,25 @@ import { BjButtonComponent } from './bj-button.component';
 @Component({
   imports: [BjButtonComponent],
   template: `
-    <bj-button
-      [variant]="variant()"
-      [severity]="severity()"
-      [isDisabled]="isDisabled()"
-      [icon]="icon()"
-      [iconPosition]="iconPosition()"
-      [isIconOnly]="isIconOnly()"
-      [badge]="badge()"
-      [badgePosition]="badgePosition()"
-      [ariaLabel]="ariaLabel()"
-      [classes]="classes()"
-    >
-      Save
-    </bj-button>
+    <form (submit)="onSubmit($event)">
+      <bj-button
+        [variant]="variant()"
+        [severity]="severity()"
+        [isDisabled]="isDisabled()"
+        [icon]="icon()"
+        [iconPosition]="iconPosition()"
+        [isIconOnly]="isIconOnly()"
+        [badge]="badge()"
+        [badgePosition]="badgePosition()"
+        [ariaLabel]="ariaLabel()"
+        [isLoading]="isLoading()"
+        [type]="type()"
+        (click)="clicks = clicks + 1"
+        [classes]="classes()"
+      >
+        Save
+      </bj-button>
+    </form>
   `,
 })
 class ButtonHostComponent {
@@ -32,6 +37,15 @@ class ButtonHostComponent {
   readonly badge = signal<string | number | null>(null);
   readonly badgePosition = signal<'left' | 'right'>('right');
   readonly ariaLabel = signal('');
+  readonly isLoading = signal(false);
+  readonly type = signal<'button' | 'submit'>('button');
+  clicks = 0;
+  submits = 0;
+
+  onSubmit(event: Event) {
+    event.preventDefault();
+    this.submits++;
+  }
   readonly classes = signal('');
 }
 
@@ -45,6 +59,7 @@ class ButtonHostComponent {
       severity="danger"
       icon="fas fa-link"
       [isDisabled]="isDisabled()"
+      isLoading
     >
       Docs
     </a>
@@ -166,6 +181,64 @@ describe('BjButtonComponent', () => {
     });
   });
 
+  describe('while loading', () => {
+    let fixture: ComponentFixture<ButtonHostComponent>;
+    let host: ButtonHostComponent;
+
+    const button = () => fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    const spinner = () => button().querySelector('.bj-button__spinner');
+
+    beforeEach(async () => {
+      fixture = TestBed.createComponent(ButtonHostComponent);
+      host = fixture.componentInstance;
+      await fixture.whenStable();
+    });
+
+    it('stays focusable, but exposes the state and its label', async () => {
+      expect(button().hasAttribute('aria-disabled')).toBe(false);
+
+      host.isLoading.set(true);
+      await fixture.whenStable();
+
+      expect(button().disabled).toBe(false);
+      expect(button().getAttribute('aria-disabled')).toBe('true');
+      expect(button().querySelector('.u-v-hidden')?.textContent).toBe('Loading');
+      expect(spinner()?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('blocks clicks and form submission until it ends', async () => {
+      host.type.set('submit');
+      host.isLoading.set(true);
+      await fixture.whenStable();
+      button().click();
+
+      expect(host.clicks).toBe(0);
+      expect(host.submits).toBe(0);
+
+      host.isLoading.set(false);
+      await fixture.whenStable();
+      button().click();
+
+      expect(host.clicks).toBe(1);
+      expect(host.submits).toBe(1);
+    });
+
+    it('replaces the icon with the spinner, on the same side', async () => {
+      host.icon.set('fas fa-floppy-disk');
+      host.iconPosition.set('right');
+      host.isLoading.set(true);
+      await fixture.whenStable();
+
+      expect(button().querySelector('bj-icon')).toBeNull();
+      expect(button().lastElementChild).toBe(spinner());
+
+      host.iconPosition.set('left');
+      await fixture.whenStable();
+
+      expect(button().firstElementChild).toBe(spinner());
+    });
+  });
+
   describe('as <a bjButton>', () => {
     let fixture: ComponentFixture<LinkHostComponent>;
 
@@ -184,6 +257,11 @@ describe('BjButtonComponent', () => {
       expect(link().classList).not.toContain('bj-button');
       expect(link().querySelector('bj-icon')).not.toBeNull();
       expect(link().textContent?.trim()).toBe('Docs');
+    });
+
+    it('ignores the loading state', () => {
+      expect(link().querySelector('.bj-button__spinner')).toBeNull();
+      expect(link().hasAttribute('aria-disabled')).toBe(false);
     });
 
     it('takes a disabled link out of the keyboard flow', async () => {

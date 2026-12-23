@@ -1,0 +1,120 @@
+<bj-doc-page [title]="'Form Field'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A form field links a control to its label, its hint and its errors, for everyone who fills in the form.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-form-field label="Email" hint="We only use it to sign you in.">
+                  <input bjInput type="email" autocomplete="email" />
+                </bj-form-field>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Label: the name of the control, with an optional note.</li>
+                <li>Control: a <code>bjInput</code>, or any other control you project.</li>
+                <li>Hint (optional): help that stays visible while typing.</li>
+                <li>Error (optional): one or more messages under the control.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>Around every text control of a form.</li>
+                    <li>Around controls of other libraries, such as a select or a date picker.</li>
+                    <li>With <code>bjInput</code> on native <code>input</code> and <code>textarea</code> elements.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For checkboxes and radio buttons, whose label goes on the side.</li>
+                    <li>For a group of controls: use a <code>fieldset</code> with a <code>legend</code>.</li>
+                    <li>For a search field with no visible label: use <code>bjInput</code> alone with an <code>aria-label</code>.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+            <ul>
+                <li>Keep the label short, and do not repeat it in the placeholder.</li>
+                <li>Say in the error how to fix the problem: "Enter a date after today", not "Invalid date".</li>
+                <li>Mark the optional fields, or the required ones, whichever are fewer.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+            <ul>
+                <li>A projected <code>bjInput</code> gets its <code>id</code>, <code>aria-describedby</code> and <code>aria-invalid</code> on its own.</li>
+                <li>If the control has its own static <code>id</code> or <code>aria-describedby</code>, the field keeps them.</li>
+                <li>Errors are announced when they appear, through a polite live region.</li>
+                <li>After a failed submission, move the focus to the first invalid control.</li>
+                <li>For other controls, pass <code>controlId</code> and bind <code>describedBy()</code> when the control supports it.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Error'" [titleLevel]="3">
+                <p>Set <code>error</code> to a message, or to a list of them, and to <code>null</code> when the value is valid.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="errorCode">
+                <bj-form-field label="Name" error="Enter your name.">
+                  <input bjInput type="text" autocomplete="name" />
+                </bj-form-field>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Textarea with a note'" [titleLevel]="3">
+                <p><code>labelNote</code> tells which fields can be left empty.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="textareaCode">
+                <bj-form-field label="Description" labelNote="(optional)">
+                  <textarea bjInput rows="3"></textarea>
+                </bj-form-field>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Other controls'" [titleLevel]="3">
+                <p>Use the same id for <code>controlId</code> and the control, and read the description from the template variable.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="otherCode">
+                <bj-form-field label="Role" controlId="role" hint="You can change it later." #role="bjFormField">
+                  <select id="role" class="bj-input" [attr.aria-describedby]="role.describedBy()">
+                    <option>Editor</option>
+                    <option>Reader</option>
+                  </select>
+                </bj-form-field>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Disabled'" [titleLevel]="3">
+                <p>Disable the control with the native attribute, or through its form control.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="disabledCode">
+                <bj-form-field label="Workspace">
+                  <input bjInput type="text" value="Home" disabled />
+                </bj-form-field>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

@@ -49,7 +49,8 @@
 
         <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
-                <li>Two letters do not identify a person for a screen reader: show the full name next to the avatar.</li>
+                <li>The avatar is an <code>img</code> named by <code>userName</code>: screen readers read the full name, not the two letters.</li>
+                <li>Two letters do not identify a person for everyone else either: show the full name next to the avatar when you can.</li>
                 <li>When the name is visible, add <code>aria-hidden="true"</code> to the avatar so it is not read twice.</li>
                 <li>Check the contrast when you change the colors with the custom properties.</li>
             </ul>

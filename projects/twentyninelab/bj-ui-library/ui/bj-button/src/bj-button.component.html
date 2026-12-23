@@ -2,7 +2,9 @@
     @if (hasBadge() && badgePosition() === 'left') {
         <span class="bj-btn-badge bj-btn-badge-left">{{ badge() }}</span>
     }
-    @if (icon() && iconPosition() === 'left') {
+    @if (spinnerPosition() === 'left') {
+        <span class="bj-button__spinner" aria-hidden="true"></span>
+    } @else if (icon() && iconPosition() === 'left') {
         <bj-icon [icon]="icon()"></bj-icon>
     }
     <span [class.u-v-hidden]="isTextHidden()" [attr.aria-hidden]="ariaLabel() ? 'true' : null">
@@ -11,7 +13,12 @@
     @if (ariaLabel()) {
         <span class="u-v-hidden">{{ ariaLabel() }}</span>
     }
-    @if (icon() && iconPosition() === 'right') {
+    @if (isBusy()) {
+        <span class="u-v-hidden">{{ loadingLabel() }}</span>
+    }
+    @if (spinnerPosition() === 'right') {
+        <span class="bj-button__spinner" aria-hidden="true"></span>
+    } @else if (icon() && iconPosition() === 'right') {
         <bj-icon [icon]="icon()"></bj-icon>
     }
     @if (hasBadge() && badgePosition() === 'right') {
@@ -22,7 +29,12 @@
 @if (isLink) {
     <ng-container [ngTemplateOutlet]="content"></ng-container>
 } @else {
-    <button [type]="type()" [class]="buttonClasses()" [disabled]="isDisabled()">
+    <button
+        [type]="type()"
+        [class]="buttonClasses()"
+        [disabled]="isDisabled()"
+        [attr.aria-disabled]="isBusy() ? 'true' : null"
+        (click)="blockWhileLoading($event)">
         <ng-container [ngTemplateOutlet]="content"></ng-container>
     </button>
 }

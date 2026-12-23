@@ -1,0 +1,19 @@
+<label class="bj-form-field__label" [attr.for]="id()">
+    {{ label() }}
+    @if (labelNote()) {
+        <span class="bj-form-field__note">{{ labelNote() }}</span>
+    }
+</label>
+<ng-content></ng-content>
+@if (hint()) {
+    <div class="bj-form-field__hint" [id]="hintId()">{{ hint() }}</div>
+}
+<div aria-live="polite">
+    @if (isInvalid()) {
+        <div class="bj-form-field__error" [id]="errorId()">
+            @for (message of errors(); track $index) {
+                <p>{{ message }}</p>
+            }
+        </div>
+    }
+</div>

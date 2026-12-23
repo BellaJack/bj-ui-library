@@ -1,1 +1,5 @@
-<i aria-hidden="true" class="{{ getIconClass() }}"></i>
+<i
+    [class]="iconClasses()"
+    [attr.role]="ariaLabel() ? 'img' : null"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-hidden]="ariaLabel() ? null : 'true'"></i>

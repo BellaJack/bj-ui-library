@@ -58,6 +58,13 @@ export class IconRoundComponent {
       required: false,
       description: 'Inline styles for the circle.',
     },
+    {
+      property: 'ariaLabel',
+      type: 'string',
+      default: `''`,
+      required: false,
+      description: 'Text alternative for a round icon that carries meaning. Without it the icon is hidden from assistive technology.',
+    },
   ];
 
   readonly overviewCode = codeExample(
@@ -101,6 +108,13 @@ export class IconRoundComponent {
 <div aria-hidden="true" class="bj-round-icon bj-bg-status-warning">...</div>
 <div aria-hidden="true" class="bj-round-icon bj-bg-status-error">...</div>
 <div aria-hidden="true" class="bj-round-icon bj-bg-gray-800">...</div>`,
+  );
+
+  readonly meaningCode = codeExample(
+    `<bj-icon-round icon="fas fa-check" color="success" ariaLabel="Completed"></bj-icon-round>`,
+    `<div role="img" aria-label="Completed" class="bj-round-icon bj-bg-status-success">
+  <i aria-hidden="true" class="fas fa-check bj-ty-icon"></i>
+</div>`,
   );
 
   readonly withTextCode = codeExample(

@@ -1,7 +1,28 @@
+// The global outline is drawn inside the element, over the label: this button has no padding
+.bj-accordion__button:focus-visible {
+    outline: 3px solid var(--bj-color-body-main);
+    outline-offset: 2px;
+}
+
+// The row grows from 0 to the height of the content, whatever it is
 .bj-accordion__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+
+    &--open {
+        grid-template-rows: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.bj-accordion__content-inner {
+    min-height: 0;
+    min-width: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
-    max-height: 0;
 }
 
 .bj-accordion__label {

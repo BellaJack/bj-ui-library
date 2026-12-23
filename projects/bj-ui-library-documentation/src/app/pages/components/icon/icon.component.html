@@ -47,8 +47,8 @@
 
         <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
-                <li>The icon always has <code>aria-hidden="true"</code>: screen readers ignore it.</li>
-                <li>When the icon carries meaning, add the same information as text, even hidden with <code>u-v-hidden</code>.</li>
+                <li>The icon has <code>aria-hidden="true"</code> by default: screen readers ignore it.</li>
+                <li>When the icon carries meaning and there is no text next to it, set <code>ariaLabel</code>: it becomes an <code>img</code> with that name.</li>
                 <li>Non-text content needs a contrast of at least 3:1 against its background.</li>
             </ul>
         </bj-doc-card>
@@ -90,13 +90,10 @@
 
         <div class="bj-grid bj-gap-large">
             <bj-doc-explanation-wrap [title]="'Icon with a meaning'" [titleLevel]="3">
-                <p>When there is no visible text, add one for assistive technology.</p>
+                <p>When there is no visible text, describe the icon with <code>ariaLabel</code>.</p>
             </bj-doc-explanation-wrap>
             <bj-doc-code-example [code]="meaningCode">
-                <span>
-                    <bj-icon icon="fas fa-lock"></bj-icon>
-                    <span class="u-v-hidden">Private document</span>
-                </span>
+                <bj-icon icon="fas fa-lock" ariaLabel="Private document"></bj-icon>
             </bj-doc-code-example>
         </div>
     </ng-container>

@@ -1,9 +1,13 @@
+@use 'bj-ux-kit/02-tools/tools.typo' as toolsTypo;
+
 .bj-ds-nav {
     --bj-item-before-color: transparent;
     --bj-active-item-before-color: var(--bj-secondary-color-200);
 
     &__title {
-        color: var(--bj-gray-color-700);
+        @include toolsTypo.bj-label-uppercase;
+
+        color: var(--kw-gray-color-700);
         text-transform: uppercase;
     }
 

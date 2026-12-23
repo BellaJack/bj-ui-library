@@ -54,6 +54,7 @@
                 <li>Use <code>ariaLabel</code> when the visible text needs more context. Keep the visible words in it, so voice control still works.</li>
                 <li>Icons are hidden from assistive technology, while the badge value is read after the text.</li>
                 <li>Native buttons work with <kbd>Enter</kbd> and <kbd>Space</kbd>, links with <kbd>Enter</kbd>.</li>
+                <li>While loading, the button keeps the focus, is exposed as unavailable and adds <code>loadingLabel</code> to its name. Announce the result elsewhere, for example with a status message.</li>
                 <li>A disabled button or link cannot be reached with the keyboard.</li>
             </ul>
         </bj-doc-card>
@@ -152,6 +153,18 @@
             </bj-doc-explanation-wrap>
             <bj-doc-code-example [code]="linkCode">
                 <a bjButton href="https://github.com/BellaJack/bj-ui-library" variant="outline">GitHub</a>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Loading'" [titleLevel]="3">
+                <p>Set <code>isLoading</code> while the action is running, so it cannot start twice.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="loadingCode">
+                <div class="bj-flex bj-gap-medium">
+                    <bj-button isLoading loadingLabel="Saving">Save</bj-button>
+                    <bj-button isLoading loadingLabel="Deleting" icon="fas fa-trash" variant="outline" severity="danger" isIconOnly>Delete</bj-button>
+                </div>
             </bj-doc-code-example>
         </div>
 

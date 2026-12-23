@@ -50,8 +50,8 @@
 
         <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
-                <li>The component is decorative: it always has <code>aria-hidden="true"</code>.</li>
-                <li>The text next to it must carry the whole message, status included.</li>
+                <li>The component is decorative by default: it has <code>aria-hidden="true"</code>, and the text next to it must carry the whole message, status included.</li>
+                <li>When there is no text next to it, set <code>ariaLabel</code>: the circle becomes an <code>img</code> with that name.</li>
                 <li>Never rely on the color alone to tell statuses apart.</li>
             </ul>
         </bj-doc-card>
@@ -104,6 +104,17 @@
                 <div class="bj-round-icon-text">
                     <bj-icon-round icon="fas fa-check" color="success"></bj-icon-round>
                     <p>Your changes have been saved.</p>
+                </div>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Icon with a meaning'" [titleLevel]="3">
+                <p>When there is no text next to the circle, describe it with <code>ariaLabel</code>.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="meaningCode">
+                <div class="bj-flex">
+                    <bj-icon-round icon="fas fa-check" color="success" ariaLabel="Completed"></bj-icon-round>
                 </div>
             </bj-doc-code-example>
         </div>

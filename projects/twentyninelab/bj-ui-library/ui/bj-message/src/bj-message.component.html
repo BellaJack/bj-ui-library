@@ -1,0 +1,7 @@
+<bj-icon class="bj-message__icon" [icon]="iconClasses()" [ariaLabel]="iconLabel()"></bj-icon>
+<div class="bj-message__content">
+    @if (heading()) {
+        <strong class="bj-message__heading">{{ heading() }}</strong>
+    }
+    <ng-content></ng-content>
+</div>

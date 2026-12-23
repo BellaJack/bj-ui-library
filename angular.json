@@ -27,7 +27,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/twentyninelab/bj-ui-library/tsconfig.spec.json"
+            "tsConfig": "projects/twentyninelab/bj-ui-library/tsconfig.spec.json",
+            "include": ["**/*.spec.ts", "../ui/**/*.spec.ts"]
           }
         }
       }

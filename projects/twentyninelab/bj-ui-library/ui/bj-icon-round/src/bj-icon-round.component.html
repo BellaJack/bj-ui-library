@@ -1,7 +1,9 @@
 <div
-    aria-hidden="true"
     class="bj-round-icon"
-    [ngClass]="getIconClass()"
-    [attr.style]="getIconStyle()">
-    <bj-icon [icon]="icon()" [size]="getIconSize()"></bj-icon>
+    [class]="circleClasses()"
+    [attr.style]="style() || null"
+    [attr.role]="ariaLabel() ? 'img' : null"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-hidden]="ariaLabel() ? null : 'true'">
+    <bj-icon [icon]="icon()" [size]="iconSize()"></bj-icon>
 </div>
