@@ -1,0 +1,75 @@
+:host(.bj-segmented-control) {
+    display: grid;
+    gap: var(--bj-gap);
+    justify-items: start;
+    position: relative;
+}
+
+.bj-segmented-control__label {
+    font-weight: var(--bj-font-weight-bold);
+}
+
+.bj-segmented-control__options {
+    background-color: var(--bj-color-input-background);
+    border: var(--bj-size-input-border-size) solid var(--bj-color-input-border);
+    border-radius: var(--bj-size-input-border-radius);
+    display: flex;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+}
+
+.bj-segmented-control__option {
+    align-items: center;
+    border-radius: calc(var(--bj-size-input-border-radius) - var(--bj-size-input-border-size));
+    cursor: pointer;
+    display: flex;
+    flex: 1 0 auto;
+    gap: .5rem;
+    justify-content: center;
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    position: relative;
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:has(:checked) {
+        background-color: var(--bj-color-button-primary);
+        color: var(--bj-color-button-on-primary);
+        font-weight: var(--bj-font-weight-bold);
+        text-decoration: none;
+    }
+
+    &:has(:focus-visible) {
+        outline: 3px solid var(--bj-color-a11y-outline);
+        outline-offset: 3px;
+        z-index: 1;
+    }
+
+    &:has(:disabled) {
+        cursor: default;
+        opacity: .5;
+        text-decoration: none;
+    }
+
+    // Forced colors remove the background that marks the selected option
+    @media (forced-colors: active) {
+        &:has(:checked) {
+            background-color: Highlight;
+            color: HighlightText;
+            forced-color-adjust: none;
+        }
+    }
+}
+
+// It covers the option instead of being hidden, so touch exploration finds it where it is seen.
+.bj-segmented-control__input {
+    appearance: none;
+    cursor: inherit;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+}
