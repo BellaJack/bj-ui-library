@@ -2,8 +2,34 @@
     display: inline-flex;
 }
 
-// The inner button has `pointer-events: none` when disabled, so without this rule
+// The inner button has `pointer-events: none` when disabled or loading, so without this rule
 // a click would land on the host and still trigger a (click) listener bound to it.
 :host(.bj-button--disabled) {
     pointer-events: none;
+}
+
+.bj-button__spinner {
+    animation: bj-button-spin 1s linear infinite;
+    block-size: 1rem;
+    border: 2px solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    flex-shrink: 0;
+    inline-size: 1rem;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: bj-button-pulse 2s ease-in-out infinite;
+    }
+}
+
+@keyframes bj-button-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes bj-button-pulse {
+    50% {
+        opacity: .4;
+    }
 }

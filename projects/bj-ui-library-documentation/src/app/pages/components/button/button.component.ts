@@ -53,6 +53,21 @@ export class ButtonComponent {
         'Disables the button. On a link it sets <code>aria-disabled</code> and removes it from the tab order.',
     },
     {
+      property: 'isLoading',
+      type: 'boolean',
+      default: 'false',
+      required: false,
+      description:
+        'Shows a spinner in place of the icon and blocks the action, form submission included. Ignored on links.',
+    },
+    {
+      property: 'loadingLabel',
+      type: 'string',
+      default: `'Loading'`,
+      required: false,
+      description: 'Text read by assistive technology while the button is loading. Translate it.',
+    },
+    {
       property: 'icon',
       type: 'string',
       default: `''`,
@@ -174,6 +189,16 @@ export class ButtonComponent {
     `<a class="bj-btn bj-btn-outline bj-btn-primary" href="https://github.com/BellaJack/bj-ui-library">
   <span>GitHub</span>
 </a>`,
+  );
+
+  readonly loadingCode = codeExample(
+    `<bj-button isLoading loadingLabel="Saving">Save</bj-button>`,
+    `<!-- The spinner styles live in the Angular component. Block the action with your own script -->
+<button class="bj-btn bj-btn-solid bj-btn-primary" type="button" aria-disabled="true">
+  <span class="bj-button__spinner" aria-hidden="true"></span>
+  <span>Save</span>
+  <span class="u-v-hidden">Saving</span>
+</button>`,
   );
 
   readonly disabledCode = codeExample(
