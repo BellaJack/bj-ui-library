@@ -32,7 +32,7 @@ export class ButtonComponent {
     },
     {
       property: 'severity',
-      type: `'primary' | 'contrast' | 'danger' | 'warning'`,
+      type: `'primary' | 'contrast' | 'danger' | 'warning' | 'success'`,
       default: `'primary'`,
       required: false,
       description: 'Color and meaning of the button.',
@@ -138,13 +138,15 @@ export class ButtonComponent {
 
   readonly severitiesCode = codeExample(
     `<bj-button severity="primary">Primary</bj-button>
-<bj-button severity="secondary">Secondary</bj-button>
 <bj-button severity="contrast">Contrast</bj-button>
-<bj-button severity="danger">Danger</bj-button>`,
+<bj-button severity="danger">Danger</bj-button>
+<bj-button severity="warning">Warning</bj-button>
+<bj-button severity="success">Success</bj-button>`,
     `<button class="bj-btn bj-btn-solid bj-btn-primary" type="button"><span>Primary</span></button>
-<button class="bj-btn bj-btn-solid bj-btn-secondary" type="button"><span>Secondary</span></button>
 <button class="bj-btn bj-btn-solid bj-btn-contrast" type="button"><span>Contrast</span></button>
-<button class="bj-btn bj-btn-solid bj-btn-danger" type="button"><span>Danger</span></button>`,
+<button class="bj-btn bj-btn-solid bj-btn-danger" type="button"><span>Danger</span></button>
+<button class="bj-btn bj-btn-solid bj-btn-warning" type="button"><span>Warning</span></button>
+<button class="bj-btn bj-btn-solid bj-btn-success" type="button"><span>Success</span></button>`,
   );
 
   readonly iconCode = codeExample(
