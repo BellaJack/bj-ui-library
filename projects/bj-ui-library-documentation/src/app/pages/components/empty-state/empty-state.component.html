@@ -1,0 +1,98 @@
+<bj-doc-page [title]="'Empty State'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>An empty state takes the place of a list or a page without content, and tells people what they can do next.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-empty-state
+                  icon="fas fa-boxes-stacked"
+                  heading="No containers"
+                  [headingLevel]="3"
+                  message="Start from the main places, such as the rooms of your home.">
+                  <bj-button>New container</bj-button>
+                </bj-empty-state>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Icon (optional): decorative, it recalls the missing content.</li>
+                <li>Heading: tells what is missing.</li>
+                <li>Message (optional): explains why, or what to do next.</li>
+                <li>Actions (optional): the projected buttons and links.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>When a list has no items yet.</li>
+                    <li>When a search finds nothing.</li>
+                    <li>When a section waits for a first action.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>While the content is still loading.</li>
+                    <li>For an error: use <code>bj-message</code>.</li>
+                    <li>For a missing value inside a table or a form.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Say what is missing in a few words.</li>
+                <li>Offer one main action, only to people who can do it.</li>
+                <li>After a search, suggest how to change it.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>Set <code>headingLevel</code> so the heading follows the one of the section it is in.</li>
+                <li>The icon is hidden from assistive technology: the heading must be enough on its own.</li>
+                <li>After a search, tell the result in an element with <code>role="status"</code>: the empty state is not announced.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'No results'" [titleLevel]="3">
+                <p>Without actions, the message suggests what to try.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="searchCode">
+                <bj-empty-state
+                  icon="fas fa-magnifying-glass"
+                  heading="No items found"
+                  [headingLevel]="4"
+                  message="Try another word, or search in all your workspaces.">
+                </bj-empty-state>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Heading only'" [titleLevel]="3">
+                <p>Use it in a small space, such as a card.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="minimalCode">
+                <bj-empty-state heading="The trash is empty" [headingLevel]="4"></bj-empty-state>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
