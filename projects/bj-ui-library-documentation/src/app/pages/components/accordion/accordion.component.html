@@ -57,6 +57,8 @@
                 <li><code>aria-expanded</code> announces the state and <code>aria-controls</code> links the button to the content.</li>
                 <li>The content is a <code>region</code> named by its button.</li>
                 <li>A closed accordion is <code>inert</code>: its links cannot be reached with <kbd>Tab</kbd>.</li>
+                <li>Set <code>headingLevel</code> when the label titles a section of the page, so people can reach it by heading.</li>
+                <li>The height animation is off when the system asks for reduced motion.</li>
                 <li>Give every accordion a unique <code>id</code>, or the links between button and content break.</li>
             </ul>
         </bj-doc-card>
@@ -124,6 +126,19 @@
                         </ng-container>
                     </bj-accordion>
                 </div>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Heading'" [titleLevel]="3">
+                <p>Set <code>headingLevel</code> to the level that fits the outline of the page.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="headingCode">
+                <bj-accordion id="returns" buttonLabel="Returns" [headingLevel]="4">
+                    <ng-container accordionContent>
+                        <p>You can return an order within 30 days.</p>
+                    </ng-container>
+                </bj-accordion>
             </bj-doc-code-example>
         </div>
 
