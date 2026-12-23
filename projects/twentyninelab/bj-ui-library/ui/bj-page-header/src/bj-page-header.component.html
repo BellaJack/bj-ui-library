@@ -1,0 +1,10 @@
+<div class="bj-page-header__text">
+    <ng-content select="[bjPageHeaderBefore]"></ng-content>
+    <div class="bj-page-header__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
+    @if (subheading()) {
+        <p class="bj-page-header__subheading">{{ subheading() }}</p>
+    }
+</div>
+<div class="bj-page-header__actions">
+    <ng-content></ng-content>
+</div>
