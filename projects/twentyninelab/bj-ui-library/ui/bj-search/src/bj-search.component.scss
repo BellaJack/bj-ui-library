@@ -1,0 +1,39 @@
+:host(.bj-search) {
+    --bj-input-native-button: none;
+    --bj-input-padding-end: 3rem;
+    --bj-input-padding-start: 3rem;
+
+    display: block;
+    position: relative;
+}
+
+.bj-search__icon {
+    align-items: center;
+    color: var(--bj-color-input-placeholder-color);
+    display: flex;
+    inline-size: 3rem;
+    inset-block: 0;
+    inset-inline-start: 0;
+    justify-content: center;
+    pointer-events: none;
+    position: absolute;
+}
+
+.bj-search__clear {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--bj-size-input-border-radius);
+    color: var(--bj-color-body-main);
+    cursor: pointer;
+    display: flex;
+    inline-size: 2.75rem;
+    inset-block: 0;
+    inset-inline-end: 0;
+    justify-content: center;
+    position: absolute;
+}
+
+:host(:has(input:is(:placeholder-shown, :disabled, :read-only))) .bj-search__clear {
+    display: none;
+}
