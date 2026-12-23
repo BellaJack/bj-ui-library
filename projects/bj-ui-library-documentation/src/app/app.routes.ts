@@ -13,6 +13,7 @@ import { PageHeaderComponent } from './pages/components/page-header/page-header.
 import { PaginationComponent } from './pages/components/pagination/pagination.component';
 import { PasswordComponent } from './pages/components/password/password.component';
 import { SearchComponent } from './pages/components/search/search.component';
+import { SegmentedControlComponent } from './pages/components/segmented-control/segmented-control.component';
 import { SkeletonComponent } from './pages/components/skeleton/skeleton.component';
 
 export const routes: Routes = [
@@ -30,5 +31,6 @@ export const routes: Routes = [
   { path: 'components/pagination', component: PaginationComponent },
   { path: 'components/password', component: PasswordComponent },
   { path: 'components/search', component: SearchComponent },
+  { path: 'components/segmented-control', component: SegmentedControlComponent },
   { path: 'components/skeleton', component: SkeletonComponent },
 ];

@@ -1,0 +1,94 @@
+<bj-doc-page [title]="'Segmented Control'" [infoVersion]="'Need version 0.1.0 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A few options side by side, with one selected.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-segmented-control label="Expiring within" [options]="days" [(value)]="day" />
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Label: the name of the group.</li>
+                <li>Options: native radio buttons that look like segments.</li>
+                <li>Icon: optional and decorative.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>For two to five short options that people should see all at once.</li>
+                    <li>For a choice that changes the view right away, like a period or a size.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For many options or long texts: use a select.</li>
+                    <li>To switch something on and off: use a checkbox.</li>
+                    <li>To move between pages or sections: use links or tabs.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
+            <ul>
+                <li>Use one or two words for each option.</li>
+                <li>Keep the same kind of words in all the options, for example only nouns.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
+            <ul>
+                <li>It is a <code>radiogroup</code> of native radio buttons: <kbd>Tab</kbd> enters the group and the arrow keys change the selection.</li>
+                <li>The label is required. With <code>isLabelHidden</code> it is still read by assistive technology.</li>
+                <li>The selected option is bold as well as colored, and it stays visible in high contrast mode.</li>
+                <li>The arrow keys select while moving, so do not load a new page on every change.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Icons and reactive forms'" [titleLevel]="3">
+                <p>Bind a form control as with any other field.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="formCode">
+                <bj-segmented-control label="Workspace type" [options]="types" [formControl]="type" />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Hidden label'" [titleLevel]="3">
+                <p>Use it when the context already makes the choice clear on screen.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="hiddenLabelCode">
+                <bj-segmented-control label="Label size" isLabelHidden [options]="sizes" value="m" />
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Disabled'" [titleLevel]="3">
+                <p>Disable one option with <code>isDisabled</code> in its data, or the whole group with the input.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="disabledCode">
+                <bj-segmented-control label="Plan" isDisabled [options]="sizes" value="s" />
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>

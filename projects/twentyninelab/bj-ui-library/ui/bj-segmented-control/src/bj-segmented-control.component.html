@@ -1,0 +1,19 @@
+<span class="bj-segmented-control__label" [class.u-v-hidden]="isLabelHidden()" [id]="labelId">{{ label() }}</span>
+<div class="bj-segmented-control__options">
+    @for (option of options(); track option.value) {
+        <label class="bj-segmented-control__option">
+            <input
+                #radio
+                type="radio"
+                class="bj-segmented-control__input"
+                [name]="name"
+                [checked]="option.value === value()"
+                [disabled]="isGroupDisabled() || option.isDisabled"
+                (change)="select(option.value)" />
+            @if (option.icon) {
+                <bj-icon [icon]="option.icon"></bj-icon>
+            }
+            <span>{{ option.label }}</span>
+        </label>
+    }
+</div>
