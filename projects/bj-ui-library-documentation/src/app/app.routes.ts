@@ -8,6 +8,7 @@ import { FormFieldComponent } from './pages/components/form-field/form-field.com
 import { IconComponent } from './pages/components/icon/icon.component';
 import { IconRoundComponent } from './pages/components/icon-round/icon-round.component';
 import { MessageComponent } from './pages/components/message/message.component';
+import { PageHeaderComponent } from './pages/components/page-header/page-header.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -19,4 +20,5 @@ export const routes: Routes = [
   { path: 'components/icon', component: IconComponent },
   { path: 'components/icon-round', component: IconRoundComponent },
   { path: 'components/message', component: MessageComponent },
+  { path: 'components/page-header', component: PageHeaderComponent },
 ];

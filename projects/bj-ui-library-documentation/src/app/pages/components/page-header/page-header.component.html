@@ -1,0 +1,96 @@
+<bj-doc-page [title]="'Page Header'" [infoVersion]="'Need version 0.0.1 or later'">
+    <ng-container bj-ds-example>
+        <div>
+            <bj-doc-explanation-wrap [title]="'Overview'">
+                <p>A page header holds the title of the page and the actions that concern the whole page. The examples use a lower heading level because this page already has its title.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="overviewCode">
+                <bj-page-header heading="Home" subheading="Workspace" [headingLevel]="3">
+                  <bj-button>New container</bj-button>
+                </bj-page-header>
+            </bj-doc-code-example>
+        </div>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Anatomy'" [titleLevel]="2">
+            <ol>
+                <li>Content above the title (optional): the element with the <code>bjPageHeaderBefore</code> attribute.</li>
+                <li>Heading: the title of the page.</li>
+                <li>Subheading (optional): a short description or the place of the page.</li>
+                <li>Actions (optional): the projected buttons and links. They go below the title when the room is not enough.</li>
+            </ol>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Usage</h2>
+        <div class="bj-grid bj-grid--lg-2">
+            <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
+                <ul>
+                    <li>Once, at the top of a page.</li>
+                    <li>To group the actions that concern the whole page.</li>
+                </ul>
+            </bj-doc-card>
+            <bj-doc-card [title]="'When NOT to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-error-light'">
+                <ul>
+                    <li>For the title of a section or a card: use a heading.</li>
+                    <li>For the navigation of the site.</li>
+                </ul>
+            </bj-doc-card>
+        </div>
+
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+            <ul>
+                <li>Use the same words as the link that opens the page.</li>
+                <li>Put the main action first.</li>
+                <li>Keep the subheading to one sentence.</li>
+            </ul>
+        </bj-doc-card>
+
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+            <ul>
+                <li>The title is a heading of level 1: keep only one in each page.</li>
+                <li>Set <code>headingLevel</code> only when the page already has its level 1 heading.</li>
+                <li>The actions follow the title in the reading and in the focus order.</li>
+                <li>Long titles wrap, also at 400% zoom.</li>
+            </ul>
+        </bj-doc-card>
+
+        <hr />
+
+        <bj-doc-explanation-wrap [title]="'Component API'">
+            <bj-doc-table [tableRows]="docTableRow"></bj-doc-table>
+        </bj-doc-explanation-wrap>
+
+        <hr />
+
+        <h2 class="bj-ty-heading-2">Implementation scenarios</h2>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Content above the title'" [titleLevel]="3">
+                <p>Mark an element with <code>bjPageHeaderBefore</code>, for example a badge.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="beforeCode">
+                <bj-page-header heading="Home" [headingLevel]="4">
+                  <bj-badge bjPageHeaderBefore>Owner</bj-badge>
+                  <bj-button>New container</bj-button>
+                  <bj-button variant="outline">Settings</bj-button>
+                </bj-page-header>
+            </bj-doc-code-example>
+        </div>
+
+        <div class="bj-grid bj-gap-large">
+            <bj-doc-explanation-wrap [title]="'Title only'" [titleLevel]="3">
+                <p>Without actions the title takes the whole row.</p>
+            </bj-doc-explanation-wrap>
+            <bj-doc-code-example [code]="plainCode">
+                <bj-page-header
+                  heading="Search"
+                  subheading="Find an item by name, description or tag."
+                  [headingLevel]="4">
+                </bj-page-header>
+            </bj-doc-code-example>
+        </div>
+    </ng-container>
+</bj-doc-page>
