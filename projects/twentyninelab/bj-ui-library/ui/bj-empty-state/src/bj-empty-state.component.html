@@ -1,0 +1,10 @@
+@if (icon(); as icon) {
+    <bj-icon class="bj-empty-state__icon" size="extra-large" [icon]="icon"></bj-icon>
+}
+<div class="bj-empty-state__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
+@if (message()) {
+    <p class="bj-empty-state__message">{{ message() }}</p>
+}
+<div class="bj-empty-state__actions">
+    <ng-content></ng-content>
+</div>
