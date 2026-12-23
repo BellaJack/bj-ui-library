@@ -12,7 +12,7 @@
     transform var(--bj-animation-layout-duration),
     left var(--bj-animation-layout-duration);
   user-select: none;
-  width: 20rem;
+  width: var(--bj-layout-sidebar-width, 20rem);
   z-index: 999;
 }
 

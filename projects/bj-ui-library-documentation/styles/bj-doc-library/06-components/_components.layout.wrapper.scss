@@ -4,7 +4,7 @@
 .bj-layout-wrapper {
   .bj-layout-main-container {
     margin-left: 0;
-    padding-left: var(--u-spacing-x-md);
+    padding-left: var(--bj-layout-elements-spacing, 2rem);
   }
 
   .bj-layout-sidebar {
@@ -44,8 +44,8 @@
 
 @include mediaQueries.respond-above(breakpoints.$screen-lg) {
   .bj-layout-wrapper {
-    --bj-layout-sidebar-top: 6rem;
-    --bj-layout-sidebar-left: var(--u-spacing-x-md);
+    --bj-layout-sidebar-top: calc(4rem + var(--bj-layout-elements-spacing, 2rem));
+    --bj-layout-sidebar-left: var(--bj-layout-elements-spacing, 2rem);
 
     .bj-layout-sidebar {
       border-radius: var(--bj-radius-default);
@@ -59,7 +59,7 @@
 
       .bj-layout-main-container {
         margin-left: 0;
-        padding-inline-start: 2rem;
+        padding-inline-start: var(--bj-layout-elements-spacing, 2rem);
       }
 
       .bj-layout-sidebar {
@@ -86,7 +86,7 @@
 
     &.bj-layout-static {
       .bj-layout-main-container {
-        margin-inline-start: 22rem;
+        margin-inline-start: calc(var(--bj-layout-sidebar-width, 20rem) + var(--bj-layout-elements-spacing, 2rem));
       }
 
       &.bj-layout-static-inactive {
@@ -98,7 +98,7 @@
 
         .bj-layout-main-container {
           margin-inline-start: 0;
-          padding-inline-start: var(--u-spacing-x-md);
+          padding-inline-start: var(--bj-layout-elements-spacing, 2rem);
         }
       }
     }

@@ -18,6 +18,15 @@ export class CodeHighlightComponent {
   readonly selectedTab = signal(0);
   readonly copySuccess = signal(false);
 
+  tabLabel(code:CodeToShow):string {
+    return (code.label || code.language || 'html').toUpperCase();
+  }
+
+  /** Name of the scrollable code block, which is focusable so the keyboard can scroll it. */
+  codeLabel(code:CodeToShow):string {
+    return `${code.label || this.tabLabel(code)} code`;
+  }
+
   onTabKeydown(event:KeyboardEvent, index:number) {
     const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
 

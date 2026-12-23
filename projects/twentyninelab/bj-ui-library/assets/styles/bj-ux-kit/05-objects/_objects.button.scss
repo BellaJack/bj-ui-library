@@ -6,7 +6,7 @@
 //   <button class="bj-btn bj-btn-outline bj-btn-danger">
 // The severity picks the colors, the variant decides where they are applied.
 
-$button-severities: ('primary', 'secondary', 'contrast', 'danger');
+$button-severities: ('primary', 'contrast', 'danger', 'warning');
 
 $button-sizes: (
     'small': 'sm',

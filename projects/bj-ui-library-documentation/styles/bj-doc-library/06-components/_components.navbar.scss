@@ -1,8 +1,8 @@
 @use 'bj-ux-kit/02-tools/tools.typo' as toolsTypo;
 
 .bj-ds-nav {
-    --kw-item-before-color: transparent;
-    --kw-active-item-before-color: var(--kw-secondary-color-200);
+    --bj-item-before-color: transparent;
+    --bj-active-item-before-color: var(--bj-secondary-color-200);
 
     &__title {
         @include toolsTypo.bj-label-uppercase;
@@ -25,7 +25,7 @@
     &__accordion {
         &__btn {
             align-items: center;
-            background-color: var(--kw-gray-color-100);
+            background-color: var(--bj-gray-color-100);
             border-radius: var(--radius-radius-rounded-xs);
             cursor: pointer;
             display: flex;
@@ -33,30 +33,30 @@
             overflow: hidden;
             padding: var(--u-spacing-y-xxs) var(--u-spacing-x-sm);
             position: relative;
-            transition: background-color var(--kw-time-duration-fast) var(--kw-ease);
+            transition: background-color var(--bj-time-duration-fast) var(--bj-ease);
             user-select: none;
             width: 100%;
 
             &:hover,
             &:focus-visible,
             &[aria-expanded="true"] {
-                background-color: var(--kw-gray-color-200);
+                background-color: var(--bj-gray-color-200);
             }
 
             &::before {
-                background-color: var(--kw-item-before-color);
+                background-color: var(--bj-item-before-color);
                 content: '';
                 left: 0;
                 height: 100%;
                 position: absolute;
                 top: 0;
                 width: 3px;
-                transition: background-color var(--kw-time-duration-fast) var(--kw-ease);
+                transition: background-color var(--bj-time-duration-fast) var(--bj-ease);
             }
 
             &[aria-expanded="true"] {
                 &::before {
-                    background-color: var(--kw-gray-color-500);
+                    background-color: var(--bj-gray-color-500);
                 }
             }
         }
@@ -70,8 +70,8 @@
 
         &:has([aria-current="page"]) {
             [aria-expanded="false"] {
-                background-color: var(--kw-secondary-color-50);
-                --kw-item-before-color: var(--kw-active-item-before-color);
+                background-color: var(--bj-secondary-color-50);
+                --bj-item-before-color: var(--bj-active-item-before-color);
             }
         }
     }
@@ -79,19 +79,19 @@
     &__link,
     &__side-link {
         display: block;
-        font-weight: var(--kw-ty-weight-semibold);
+        font-weight: var(--bj-ty-weight-semibold);
         position: relative;
         text-decoration: none;
 
         &::before {
-            background-color: var(--kw-item-before-color);
+            background-color: var(--bj-item-before-color);
             content: '';
             left: 0;
             height: 100%;
             position: absolute;
             top: 0;
             width: 3px;
-            transition: background-color var(--kw-time-duration-fast) var(--kw-ease);
+            transition: background-color var(--bj-time-duration-fast) var(--bj-ease);
         }
 
         &:hover,
@@ -101,27 +101,27 @@
 
         &[aria-current="page"],
         &--active {
-            --kw-item-before-color: var(--kw-active-item-before-color);
+            --bj-item-before-color: var(--bj-active-item-before-color);
         }
     }
 
     &__link {
-        background-color: var(--kw-gray-color-100);
+        background-color: var(--bj-gray-color-100);
         border-radius: var(--radius-radius-rounded-xs);
         overflow: hidden;
         padding: var(--u-spacing-y-xxs) var(--u-spacing-x-sm);
-        transition: background-color var(--kw-time-duration-fast) var(--kw-ease);
+        transition: background-color var(--bj-time-duration-fast) var(--bj-ease);
 
         &:hover,
         &:focus-visible {
             &:not([aria-current="page"]):not(.bj-ds-nav__link--active) {
-                background-color: var(--kw-gray-color-200);
+                background-color: var(--bj-gray-color-200);
             }
         }
 
         &[aria-current="page"],
         &--active {
-            background-color: var(--kw-secondary-color-50);
+            background-color: var(--bj-secondary-color-50);
         }
     }
 
@@ -136,7 +136,7 @@
         &:hover,
         &:focus-visible {
             &:not([aria-current="page"]):not(.bj-ds-nav__side-link--active) {
-                --kw-item-before-color: var(--kw-gray-color-500);
+                --bj-item-before-color: var(--bj-gray-color-500);
             }
         }
     }

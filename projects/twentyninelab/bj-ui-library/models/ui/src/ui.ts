@@ -41,7 +41,7 @@ export type UiIconSquareSize = 'square-small' | 'square-default';
 export type UiBadgePosition = 'left' | 'right';
 
 export type UiButtonVariant = 'solid' | 'outline' | 'text';
-export type UiButtonSeverity = 'primary' | 'secondary' | 'contrast' | 'danger';
+export type UiButtonSeverity = 'primary' | 'contrast' | 'danger' | 'warning' | 'success';
 export type UiButtonType = 'button' | 'submit' | 'reset';
 
 export type UiMessageSeverity = 'info' | 'success' | 'warning' | 'error';
