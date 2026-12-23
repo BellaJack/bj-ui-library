@@ -1,11 +1,11 @@
-@use '../02-tools/tools.typo' as toolsTypo;
+@use 'bj-ux-kit/02-tools/tools.typo' as toolsTypo;
 
 .bj-ds-nav {
     --kw-item-before-color: transparent;
     --kw-active-item-before-color: var(--kw-secondary-color-200);
 
     &__title {
-        @include toolsTypo.kw-title-small;
+        @include toolsTypo.bj-label-uppercase;
 
         color: var(--kw-gray-color-700);
         text-transform: uppercase;

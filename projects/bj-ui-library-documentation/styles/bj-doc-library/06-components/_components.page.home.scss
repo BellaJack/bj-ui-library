@@ -24,7 +24,7 @@
     }
 }
 
-@include mediaQueries.respond-above(breakpoints.$screen-large) {
+@include mediaQueries.respond-above(breakpoints.$screen-xl) {
     .bj-ds-home {
         overflow: hidden;
 

@@ -1,6 +1,6 @@
-@use '../01-settings/settings.breakpoints' as breakpoints;
-@use '../02-tools/tools.media-queries' as mediaQueries;
-@use '../02-tools/tools.rem' as toolsRem;
+@use 'bj-ux-kit/01-settings/settings.breakpoints' as breakpoints;
+@use 'bj-ux-kit/02-tools/tools.media-queries' as mediaQueries;
+@use 'bj-ux-kit/01-settings/settings.function.rem' as function;
 
 .bj-doc-page-grid {
     gap: var(--spacing-spacing-xl-extra);
@@ -21,11 +21,11 @@
 .bj-doc-page-content {
     border-bottom-left-radius: var(--radius-radius-rounded);
     border-bottom-right-radius: var(--radius-radius-rounded);
-    font-size: toolsRem.rem(16px);
+    font-size: function.rem(16px);
     padding-block-end: var(--spacing-spacing-xl);
 }
 
-@include mediaQueries.respond-above(breakpoints.$screen-desktop) {
+@include mediaQueries.respond-above(breakpoints.$screen-lg) {
     .bj-doc-page {
         display: grid;
         grid-template-columns: 1fr 250px;
