@@ -10,6 +10,7 @@ import { IconComponent } from './pages/components/icon/icon.component';
 import { IconRoundComponent } from './pages/components/icon-round/icon-round.component';
 import { MessageComponent } from './pages/components/message/message.component';
 import { PageHeaderComponent } from './pages/components/page-header/page-header.component';
+import { PasswordComponent } from './pages/components/password/password.component';
 import { SkeletonComponent } from './pages/components/skeleton/skeleton.component';
 
 export const routes: Routes = [
@@ -24,5 +25,6 @@ export const routes: Routes = [
   { path: 'components/icon-round', component: IconRoundComponent },
   { path: 'components/message', component: MessageComponent },
   { path: 'components/page-header', component: PageHeaderComponent },
+  { path: 'components/password', component: PasswordComponent },
   { path: 'components/skeleton', component: SkeletonComponent },
 ];

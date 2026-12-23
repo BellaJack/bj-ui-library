@@ -1,3 +1,16 @@
+// Read from the component around the control, such as `bj-password`, that needs room for its buttons.
+:host(.bj-input) {
+    padding-inline: var(--bj-input-padding-start, var(--u-spacing-x-xs)) var(--bj-input-padding-end, var(--u-spacing-x-xs));
+}
+
+:host::-ms-reveal {
+    display: var(--bj-input-native-button, revert);
+}
+
+:host::-webkit-search-cancel-button {
+    display: var(--bj-input-native-button, revert);
+}
+
 :host(textarea) {
     min-block-size: 6rem;
     resize: vertical;
