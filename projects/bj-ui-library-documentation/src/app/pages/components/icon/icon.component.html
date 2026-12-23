@@ -20,7 +20,7 @@
         <hr />
 
         <h2 class="bj-ty-heading-2">Usage</h2>
-        <div class="bj-grid bj-grid--lg-2">
+        <div class="bj-grid bj-grid--lg-2 bj-gap-large">
             <bj-doc-card [title]="'When to use'" [titleLevel]="3" [backgroundClass]="'bj-bg-status-success-light'">
                 <ul>
                     <li>Next to a text, to make it faster to recognize.</li>
@@ -37,7 +37,7 @@
             </bj-doc-card>
         </div>
 
-        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-100'">
+        <bj-doc-card [title]="'Content Guidelines'" [titleLevel]="3" [backgroundClass]="'bj-bg-primary-100'">
             <ul>
                 <li>Use the same icon for the same concept across the product.</li>
                 <li>Prefer the <code>fas</code> style, and avoid mixing styles in one view.</li>
@@ -45,7 +45,7 @@
             </ul>
         </bj-doc-card>
 
-        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3">
+        <bj-doc-card [title]="'Accessibility'" [titleLevel]="3" [backgroundClass]="'bj-bg-secondary-200'">
             <ul>
                 <li>The icon has <code>aria-hidden="true"</code> by default: screen readers ignore it.</li>
                 <li>When the icon carries meaning and there is no text next to it, set <code>ariaLabel</code>: it becomes an <code>img</code> with that name.</li>

@@ -1,0 +1,42 @@
+hr {
+    border: {
+        color: var(--bj-gray-color-500);
+    }
+}
+
+pre {
+    margin-block: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: unset;
+}
+
+code {
+    background: {
+        color: rgba(0, 0, 0, 0.075);
+    }
+
+    border-radius: var(--bj-radius-xxs);
+    display: inline-block;
+    font-size: var(--bj-typo-default);
+    font-weight: 400;
+    line-height: 1.2;
+    padding: 0 var(--u-spacing-x-xxs);
+    max-width: 100%;
+}
+
+pre > code {
+    background: {
+        color: var(--bj-gray-color-900);
+    }
+
+    border-radius: var(--bj-radius-default);
+    color: var(--bj-primary-color-200);
+
+    font: {
+        weight: var(--bj-ty-weight-bold);
+    }
+
+    padding: var(--u-spacing-y-xxs) var(--u-spacing-x-xxs);
+    white-space: pre;
+}

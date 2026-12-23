@@ -35,6 +35,9 @@ export class TableDocComponent {
     },
   ];
 
+  /** Name of the scrollable area, which is focusable so the keyboard can scroll it. */
+  @Input() label = 'API properties';
+
   @Input() tableRows:TableRow[] = [];
 
 }

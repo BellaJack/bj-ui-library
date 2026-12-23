@@ -12,11 +12,7 @@
                     [attr.aria-controls]="`panel-${id}-${idx}`"
                     [attr.aria-selected]="selectedTab() === idx"
                     [attr.tabindex]="selectedTab() === idx ? 0 : -1">
-                    @if (code.label) {
-                        {{ code.label.toUpperCase() }}
-                    } @else {
-                        {{ code.language ? code.language.toUpperCase() : 'HTML' }}
-                    }
+                    {{ tabLabel(code) }}
                 </button>
             }
         </div>
@@ -27,7 +23,12 @@
                 role="tabpanel"
                 [hidden]="selectedTab() !== idx"
                 [attr.aria-labelledby]="`tab-${id}-${idx}`">
-                <pre><code [highlight]="code.code" [language]="code.language"></code></pre>
+                <pre><code
+                    role="group"
+                    tabindex="0"
+                    [attr.aria-label]="codeLabel(code)"
+                    [highlight]="code.code"
+                    [language]="code.language"></code></pre>
                 <button
                     class="bj-codehighlight__copy-btn"
                     type="button"
@@ -44,6 +45,11 @@
     </div>
 } @else {
     @for (code of codesToShow; track $index) {
-        <pre><code [highlight]="code.code" [language]="code.language"></code></pre>
+        <pre><code
+            role="group"
+            tabindex="0"
+            [attr.aria-label]="codeLabel(code)"
+            [highlight]="code.code"
+            [language]="code.language"></code></pre>
     }
 }

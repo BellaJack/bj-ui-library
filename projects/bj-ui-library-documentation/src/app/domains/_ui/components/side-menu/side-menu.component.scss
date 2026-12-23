@@ -2,6 +2,15 @@
 @use 'bj-ux-kit/02-tools/tools.media-queries' as mediaQueries;
 
 .bj-ds-side-menu {
+  background: var(--bj-surface-overlay);
+  border-radius: var(--bj-radius-xs);
+  max-height: calc(100vh - var(--u-spacing-y-md, 32px));
+  overflow-y: auto;
+  padding-block: var(--u-spacing-y-md);
+  padding-inline: var(--u-spacing-x-sm);
+  position: sticky;
+  top: var(--bj-layout-sidebar-top);
+
   &__title {
     font-weight: var(--bj-font-weight-bold);
   }
@@ -28,14 +37,5 @@
       font-weight: var(--bj-font-weight-bold);
       text-decoration: underline;
     }
-  }
-}
-
-@include mediaQueries.respond-above(breakpoints.$screen-xl) {
-  .bj-ds-side-menu {
-    max-height: calc(100vh - 7rem);
-    overflow-y: auto;
-    position: sticky;
-    top: 6rem;
   }
 }
