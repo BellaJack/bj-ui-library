@@ -1,3 +1,6 @@
 pre code.hljs {
-    background-color: var(--bj-gray-color-900);
+    // The syntax theme is dark, so the block stays dark in both themes and needs a light outline.
+    --bj-color-a11y-outline: var(--bj-color-white);
+
+    background-color: var(--bj-color-gray-900);
 }
