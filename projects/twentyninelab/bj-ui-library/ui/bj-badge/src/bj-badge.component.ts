@@ -1,5 +1,4 @@
-import { Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { UiRadius } from '@twentyninelab/bj-ui-library/models/ui';
 import { UICommonService } from '@twentyninelab/bj-ui-library/services/ui';
 
@@ -12,11 +11,13 @@ export enum BadgeSize {
 
 @Component({
   selector: 'bj-badge',
-  imports: [CommonModule],
   templateUrl: './bj-badge.component.html',
-  styleUrls: ['./bj-badge.component.scss']
+  styleUrls: ['./bj-badge.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BjBadgeComponent {
+  private readonly uiCommonService = inject(UICommonService);
+
   readonly backgroundColor = input<string>('bj-bg-gray-300');
   readonly classes = input<string>('');
   readonly contentClass = input<string>('');
@@ -26,64 +27,26 @@ export class BjBadgeComponent {
   readonly style = input<string>('');
   readonly variant = input<string>('');
 
-  constructor(private readonly uiCommonService: UICommonService) { }
+  protected readonly badgeClasses = computed(() =>
+    [
+      this.classes(),
+      this.uiCommonService.getRadiusClass(this.radius()),
+      this.variant() ? `bj-badge--${this.variant()}` : '',
+      this.backgroundColor(),
+      this.contentClass(),
+      this.sizeClass(),
+      this.iconPosition() === 'right' ? 'bj-badge--icon-right' : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
+  );
 
-  getBadgeClass(additionalClasses: string = ''): string {
-    const classArray = [
-      additionalClasses,
-      this.getStyleClass(),
-      this.getRadiusClass(),
-      this.getVariantClass(),
-      this.getBackgroundClass(),
-      this.getContentClass(),
-      this.getSizeClass(),
-      this.getIconPositionClass()
-    ].filter(Boolean);
-
-    return classArray.join(' ').trim();
-  }
-
-  getBadgeStyle(): string | null {
-    const style = this.style();
-    return style !== '' ? style : null;
-  }
-
-  private getStyleClass(): string {
-    return this.classes() || '';
-  }
-
-  private getRadiusClass(): string {
-    return this.uiCommonService.getRadiusClass(this.radius());
-  }
-
-  private getVariantClass(): string {
-    const variant = this.variant();
-    return variant ? ` bj-badge--${variant}` : '';
-  }
-
-  private getBackgroundClass(): string {
-    return this.backgroundColor() || '';
-  }
-
-  private getIconPositionClass(): string {
-    return this.iconPosition() === 'right' ? 'bj-badge--icon-right' : '';
-  }
-
-  private getContentClass(): string {
-    return this.contentClass() || '';
-  }
-
-  private getSizeClass(): string {
+  private readonly sizeClass = computed(() => {
     const size = this.size();
     if (size === BadgeSize.FULL) {
       return 'u-w-full bj-justify-center';
     }
 
-    return size ? ` bj-badge--${size}` : '';
-  }
-
-  // Getter for template usage
-  get badgeClasses(): string {
-    return this.getBadgeClass();
-  }
+    return size ? `bj-badge--${size}` : '';
+  });
 }
